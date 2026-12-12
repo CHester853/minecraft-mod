@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "auto-refill",
+	"version": "${version}",
+	"name": "Auto Refill",
+	"description": "When the item in your hand runs out or breaks, the next one from your inventory takes its place.",
+	"authors": ["CHester853"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["io.github.chester853.autorefill.AutoRefillMod"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
