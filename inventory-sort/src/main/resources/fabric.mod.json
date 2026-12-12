@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "inventory-sort",
+	"version": "${version}",
+	"name": "Inventory Sort",
+	"description": "Sort chests and your inventory with one click or the R key. Never touches the hotbar.",
+	"authors": ["CHester853"],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/inventory-sort/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["io.github.chester853.inventorysort.InventorySortMod"],
+		"client": ["io.github.chester853.inventorysort.client.InventorySortClient"]
+	},
+	"mixins": [
+		{
+			"config": "inventory-sort.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
