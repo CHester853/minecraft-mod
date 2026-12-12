@@ -29,27 +29,17 @@ Works with: chest, double chest, barrel, ender chest, minecart with chest, shulk
 
 The sort runs on the server, which owns the real copy of your items. In single-player that's the server built into your game, so you only install the mod once. On a multiplayer server, the server needs the mod too.
 
-```mermaid
-sequenceDiagram
-    actor You
-    participant Game as Your game (client)
-    participant Server as Server (built-in in single-player)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/sequence-dark.png">
+  <img alt="Sequence: you click or press R, your game sends SortPayload, the server picks the section, merges and orders the stacks, writes the slots back, and you see the sorted section." src="docs/sequence-light.png">
+</picture>
 
-    You->>Game: Click ⇅ or press R over a section
-    Game->>Server: SortPayload(playerInventory = true/false)
-    Server->>Server: Is a chest/inventory open and valid?<br/>Pick that section's slots (skip hotbar)
-    Server->>Server: Sorter: merge stacks, group, order
-    Server->>Server: Write slots back
-    Server-->>Game: Updated slots
-    Game-->>You: Sorted section
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.png">
+  <img alt="Sorter steps: section slots, merge stacks, order by group then item id then stack size, pad with empty slots." src="docs/flow-light.png">
+</picture>
 
-```mermaid
-flowchart LR
-    A[Slots in section] --> B[Merge same item + same components<br/>up to max stack size]
-    B --> C[Order: blocks, tools/armor, food, other<br/>then item id, then bigger stacks first]
-    C --> D[Pad with empty slots<br/>to the original size]
-```
+*Diagram sources: [`docs/diagrams/gen.py`](docs/diagrams/gen.py). Edit the labels there when the logic changes, regenerate the HTML, then export to PNG.*
 
 ## Code map
 
