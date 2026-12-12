@@ -2,7 +2,7 @@
 	"required": true,
 	"package": "io.github.chester853.inventorysort.client.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"client": [],
+	"client": ["ContainerScreenAccessor"],
 	"injectors": {
 		"defaultRequire": 1
 	}
