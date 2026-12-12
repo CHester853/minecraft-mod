@@ -24,3 +24,7 @@ The mod jar lands in `<mod>/build/libs/`.
 3. Copy `inventory-sort/build/libs/inventory-sort-1.0.0.jar` into `.minecraft/mods/`.
 
 For a server: the server must run Fabric on 26.4; copy the same two jars into the server's `mods/` folder.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

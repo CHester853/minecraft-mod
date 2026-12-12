@@ -5,7 +5,7 @@
 	"name": "Inventory Sort",
 	"description": "Sort chests and your inventory with one click or the R key. Never touches the hotbar.",
 	"authors": ["CHester853"],
-	"license": "All-Rights-Reserved",
+	"license": "MIT",
 	"icon": "assets/inventory-sort/icon.png",
 	"environment": "*",
 	"entrypoints": {
