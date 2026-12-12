@@ -15,6 +15,12 @@ Sort a chest or your inventory with one click or one key press. Stacks merge, si
 
 Works with: chest, double chest, barrel, ender chest, minecart with chest, shulker box. Not with furnaces, crafting tables, or other machine screens.
 
+| Game mode | Chests and other storage | Your inventory (`E`) |
+|-----------|--------------------------|----------------------|
+| Survival / Adventure | Yes | Yes |
+| Creative | Yes | No (the creative tab screen has no sort button) |
+| Spectator | No | No |
+
 ![Button layout (mockup)](docs/button-layout.png)
 
 *Mockup of the agreed layout. Left: survival inventory. Right: chest open.*
