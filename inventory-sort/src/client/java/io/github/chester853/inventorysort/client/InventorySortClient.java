@@ -5,6 +5,7 @@ import io.github.chester853.inventorysort.InventorySortMod;
 import io.github.chester853.inventorysort.Sections;
 import io.github.chester853.inventorysort.SortPayload;
 import io.github.chester853.inventorysort.client.mixin.ContainerScreenAccessor;
+import io.github.chester853.inventorysort.client.mixin.RecipeBookScreenAccessor;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -48,6 +49,8 @@ public class InventorySortClient implements ClientModInitializer {
 
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
 			if (!(screen instanceof AbstractContainerScreen<?> s)) return;
+			// Server without the mod would drop the packet: hide the feature instead of a dead button.
+			if (!ClientPlayNetworking.canSend(SortPayload.TYPE) || client.player.isSpectator()) return;
 			boolean storage = isStorage(s);
 			if (!storage && !(screen instanceof InventoryScreen)) return;
 			ContainerScreenAccessor a = (ContainerScreenAccessor) s;
@@ -70,7 +73,7 @@ public class InventorySortClient implements ClientModInitializer {
 			});
 
 			ScreenKeyboardEvents.afterKeyPress(screen).register((scr, key) -> {
-				if (!sortKey.matches(key) || isTyping(scr)) return;
+				if (!sortKey.matches(key) || isTyping(scr) || recipeBookOpen(scr)) return;
 				SlotWidget hovered = a.inventorySort$hoveredSlot();
 				if (hovered == null) return;
 				Slot slot = hovered.slot();
@@ -94,6 +97,11 @@ public class InventorySortClient implements ClientModInitializer {
 
 	private static boolean isStorage(AbstractContainerScreen<?> s) {
 		return s.getMenu() instanceof ChestMenu || s.getMenu() instanceof ShulkerBoxMenu;
+	}
+
+	/** Vanilla 26.4 also binds R to "repeat last recipe" while the recipe book is open; let it win there. */
+	private static boolean recipeBookOpen(Screen screen) {
+		return screen instanceof RecipeBookScreenAccessor r && r.inventorySort$recipeBook().isActive();
 	}
 
 	/** True when a text box (e.g. recipe-book search) has focus, so R types a letter instead. */

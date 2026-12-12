@@ -23,6 +23,8 @@ public class InventorySortMod implements ModInitializer {
 
 	/** Sorts one section of the player's open menu. Never touches the cursor stack. */
 	static void sort(ServerPlayer player, boolean playerInventory) {
+		// Same rule vanilla applies to container clicks: spectators and dead players can't move items.
+		if (player.isSpectator() || player.isDeadOrDying()) return;
 		AbstractContainerMenu menu = player.containerMenu;
 		if (!menu.stillValid(player)) return;
 		List<Slot> slots = Sections.resolve(menu, player.getInventory(), playerInventory);

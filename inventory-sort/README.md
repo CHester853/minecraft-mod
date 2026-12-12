@@ -7,9 +7,10 @@ Sort a chest or your inventory with one click or one key press. Stacks merge, si
 - **Sort button** (⇅ icon) beside each section's title. Each button sorts only its own section.
   - Survival inventory (`E`): one button, top-right of your 27 main slots.
   - Chest open: two buttons, one for the chest and one for your inventory.
-- **Sort key** `R` (rebind under *Controls → Inventory Sort*): sorts the section under your mouse. Over the hotbar, armor, crafting grid, or empty space it does nothing. While you type in a search box, `R` just types.
+- **Sort key** `R` (rebind under *Controls → Inventory Sort*): sorts the section under your mouse. Over the hotbar, armor, crafting grid, or empty space it does nothing. While you type in a search box, `R` just types. While the recipe book is open, `R` keeps Minecraft's own "repeat last recipe" action and does not sort (the buttons still work).
 - **Merges** half stacks into full ones. Renamed or enchanted items never merge with plain ones.
 - **Groups** items: blocks, then tools/weapons/armor, then food, then everything else. Inside a group, items follow Minecraft's item order, larger stacks first.
+- **Hidden** on servers without the mod and for spectators.
 - **Never touches** the hotbar (bottom 9 slots), armor, offhand, the crafting grid, or the item on your cursor.
 
 Works with: chest, double chest, barrel, ender chest, minecart with chest, shulker box. Not with furnaces, crafting tables, or other machine screens.
