@@ -4,7 +4,7 @@ Quality-of-life Fabric mods for Minecraft 26.4. One folder per mod.
 
 | Mod | What it does |
 |-----|--------------|
-| `inventory-sort/` | Sort a chest or your inventory with a button or the `R` key. Never touches the hotbar. |
+| [`inventory-sort/`](inventory-sort/README.md) | Sort a chest or your inventory with a button or the `R` key. Never touches the hotbar. |
 
 ## Build
 
