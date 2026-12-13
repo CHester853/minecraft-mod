@@ -1,9 +1,13 @@
 package io.github.chester853.autoreplant;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.mojang.serialization.Codec;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -30,6 +34,9 @@ public class AutoReplantMod implements ModInitializer {
 			.initializer(() -> true)
 			.buildAndRegister(Identifier.fromNamespaceAndPath(MOD_ID, "protect"));
 
+	/** Replants waiting for the end of the tick. Server thread only. */
+	private static final List<Runnable> PENDING = new ArrayList<>();
+
 	@Override
 	public void onInitialize() {
 		PayloadTypeRegistry.serverboundPlay().register(ProtectPayload.TYPE, ProtectPayload.STREAM_CODEC);
@@ -43,8 +50,17 @@ public class AutoReplantMod implements ModInitializer {
 
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) ->
 				player.isCreative() || !Crops.blocksBreak(state, protectOn(player)));
+		// AFTER fires before the game spawns the drops, so wait for the end of the tick to find the seed in them.
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
-			if (level instanceof ServerLevel server && !player.isCreative()) replant(server, player, pos, state);
+			if (level instanceof ServerLevel server && !player.isCreative()) {
+				PENDING.add(() -> replant(server, player, pos, state));
+			}
+		});
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (PENDING.isEmpty()) return;
+			List<Runnable> now = List.copyOf(PENDING);
+			PENDING.clear();
+			now.forEach(Runnable::run);
 		});
 	}
 
