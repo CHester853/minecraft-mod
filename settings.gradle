@@ -13,3 +13,4 @@ rootProject.name = 'minecraft-mod'
 
 // One folder per mod.
 include 'inventory-sort'
+include 'auto-replant'
