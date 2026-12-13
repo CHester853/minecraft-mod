@@ -25,36 +25,17 @@ Runs on the server. Works in single-player and on any Fabric server with the mod
 
 Every server tick the mod remembers what is in your main hand and offhand. On the next tick it checks whether that slot went empty *because the item was used up or broke*. Minecraft counts uses and breaks in your statistics; dropping or moving an item doesn't count, so those never trigger a refill.
 
-```mermaid
-sequenceDiagram
-    actor You
-    participant Server as Server (built-in in single-player)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/sequence-dark.png">
+  <img alt="Sequence: you place, eat or mine, your game tells the server, and at the end of the tick the server checks the slot is empty and the item's used or broken stat went up, then picks and moves the replacement so your hand is refilled." src="docs/sequence-light.png">
+</picture>
 
-    You->>Server: Place last torch / eat last bread / tool breaks
-    Server->>Server: Slot is now empty
-    Note over Server: End of tick (AutoRefillMod)
-    Server->>Server: Was this slot holding an item last tick?<br/>Did its "used" or "broken" stat go up?
-    Server->>Server: Refill.pick: best replacement in inventory
-    Server->>Server: Move that stack into the empty slot
-    Server-->>You: Hand is full again
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.png">
+  <img alt="Pick order. Tiered tool: same tier, else closest lower tier, else closest higher tier. Food: same food, else least filling safe food. Anything else: same item. Anvil names ignored; nothing matches means the slot stays empty." src="docs/flow-light.png">
+</picture>
 
-```mermaid
-flowchart TD
-    A[Item ran out or broke] --> B{Tool with tiers?<br/>pickaxe, axe, shovel, hoe, sword, spear}
-    B -- yes --> C[Same kind, same tier]
-    C -- none --> D[Same kind, closest lower tier]
-    D -- none --> E[Same kind, closest higher tier]
-    B -- no --> F{Other breakable item?<br/>shears, bow, fishing rod, ...}
-    F -- yes --> G[Same item]
-    F -- no --> H[Same item, same components<br/>anvil name ignored]
-    H -- none --> I{Was it food?}
-    I -- yes --> J[Least filling other food<br/>skip harmful foods and golden apples]
-    I -- no --> K[Leave slot empty]
-    E -- none --> K
-    G -- none --> K
-    J -- none --> K
-```
+*Diagram sources: [`docs/diagrams/gen.py`](docs/diagrams/gen.py). Edit the labels there when the logic changes, regenerate the HTML, then export to PNG.*
 
 Each step searches your main inventory first, then the hotbar. The stack in your main hand is never moved into your offhand.
 
