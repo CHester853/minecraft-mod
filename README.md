@@ -19,9 +19,23 @@ The mod jar lands in `<mod>/build/libs/`.
 
 ## Install (single-player)
 
-1. Install [Fabric Loader](https://fabricmc.net/use/installer/) 0.20.1+ for Minecraft 26.4.
-2. Put [Fabric API](https://modrinth.com/mod/fabric-api) for 26.4 in `.minecraft/mods/`.
-3. Copy `inventory-sort/build/libs/inventory-sort-1.0.0.jar` into `.minecraft/mods/`.
+Fabric only needs to be set up once. After that, adding a mod means copying its jar.
+
+1. **Back up your world.** Copy its folder from `saves/` (see the table below) to somewhere safe.
+2. **Install Fabric Loader.** Download the [Fabric installer](https://fabricmc.net/use/installer/) and open it. Pick Minecraft **26.4**, keep the other defaults, and click **Install**. This adds a `fabric-loader-26.4` profile to the Minecraft Launcher.
+3. **Download [Fabric API](https://modrinth.com/mod/fabric-api)** for 26.4. Mods in this repo need it.
+4. **Copy two jars into the `mods/` folder** (create it if it doesn't exist):
+   - `fabric-api-<version>.jar`
+   - `inventory-sort/build/libs/inventory-sort-1.0.0.jar` (from [Build](#build))
+5. **Play.** In the Minecraft Launcher, pick the `fabric-loader-26.4` profile, click **Play**, and open your world.
+
+| OS | Minecraft folder (`mods/` and `saves/` live here) |
+|----|---------------------------------------------------|
+| macOS | `~/Library/Application Support/minecraft/` |
+| Windows | `%APPDATA%\.minecraft\` |
+| Linux | `~/.minecraft/` |
+
+To play without mods, pick the normal **Latest release** profile. The same world opens in both.
 
 For a server: the server must run Fabric on 26.4; copy the same two jars into the server's `mods/` folder.
 

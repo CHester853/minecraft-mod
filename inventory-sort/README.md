@@ -2,6 +2,8 @@
 
 Sort a chest or your inventory with one click or one key press. Stacks merge, similar items group together, and your hotbar never moves.
 
+![Sorting the inventory, then a chest, then the inventory below it](docs/demo.gif)
+
 ## What it does
 
 - **Sort button** (⇅ icon) beside each section's title. Each button sorts only its own section.
@@ -21,17 +23,13 @@ Works with: chest, double chest, barrel, ender chest, minecart with chest, shulk
 | Creative | Yes | No (the creative tab screen has no sort button) |
 | Spectator | No | No |
 
-![Button layout (mockup)](docs/button-layout.png)
-
-*Mockup of the agreed layout. Left: survival inventory. Right: chest open.*
-
 ## How it works
 
 The sort runs on the server, which owns the real copy of your items. In single-player that's the server built into your game, so you only install the mod once. On a multiplayer server, the server needs the mod too.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/sequence-dark.png">
-  <img alt="Sequence: you click or press R, your game sends SortPayload, the server picks the section, merges and orders the stacks, writes the slots back, and you see the sorted section." src="docs/sequence-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/sequence-dark.gif">
+  <img alt="Sequence: you click or press R, your game sends SortPayload, the server picks the section, merges and orders the stacks, writes the slots back, and you see the sorted section." src="docs/sequence-light.gif">
 </picture>
 
 <picture>
@@ -39,7 +37,7 @@ The sort runs on the server, which owns the real copy of your items. In single-p
   <img alt="Sorter steps: section slots, merge stacks, order by group then item id then stack size, pad with empty slots." src="docs/flow-light.png">
 </picture>
 
-*Diagram sources: [`docs/diagrams/gen.py`](docs/diagrams/gen.py). Edit the labels there when the logic changes, regenerate the HTML, then export to PNG.*
+*Diagram sources: [`docs/diagrams/gen.py`](docs/diagrams/gen.py). Edit the labels there when the logic changes, regenerate the HTML, then export the flow to PNG and the sequence to GIF with [`gif_frames.py`](docs/diagrams/gif_frames.py) + ffmpeg.*
 
 ## Code map
 
