@@ -2,6 +2,10 @@
 
 When the item in your main hand or offhand runs out or breaks, the next matching item from your inventory moves into that same slot.
 
+![A stone pickaxe breaks and a wooden one takes its place, the wooden one breaks and an iron one takes its place, then the last cooked chicken is eaten and a melon slice takes its place](docs/demo.gif)
+
+![The last torch in the hotbar is placed and the slot refills, then the last torch in the left hand is placed and the offhand refills](docs/demo-torch.gif)
+
 | What ran out | What replaces it |
 |--------------|------------------|
 | Pickaxe, axe, shovel, hoe, sword, spear | Same kind of tool. Same tier first, then the closest lower tier, then the closest higher tier. |
