@@ -83,25 +83,23 @@ def sequence(p, pre):
     bar = f'fill="rgba({p["rgb"]},0.06)" stroke="{p["muted"]}" stroke-width="0.8"'
     o.append(f'<rect x="420" y="176" width="8" height="304" {bar}/>')
     o.append(f'<rect x="708" y="224" width="8" height="208" {bar}/>')
-    # messages: one <g data-step> per arrow + its label, in time order (the GIF reveals them one by one)
+    # messages
+    o.append(f'<line x1="136" y1="176" x2="420" y2="176" stroke="{p["muted"]}" stroke-width="1.2" marker-end="url(#{pre}-arrow)"/>')
+    o.append(f'<line x1="428" y1="224" x2="708" y2="224" stroke="{p["link"]}" stroke-width="1.2" marker-end="url(#{pre}-arrow-link)"/>')
     loops = [(264, "PICK SECTION"), (320, "MERGE + ORDER"), (376, "WRITE SLOTS")]
-    def loop_label(y, t):
+    for y, _ in loops:
+        o.append(f'<path d="M 716 {y} L 752 {y} L 752 {y+24} L 716 {y+24}" fill="none" stroke="{p["muted"]}" stroke-width="1.2" marker-end="url(#{pre}-arrow)"/>')
+    o.append(f'<line x1="708" y1="432" x2="428" y2="432" stroke="{p["muted"]}" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#{pre}-arrow)"/>')
+    o.append(f'<line x1="420" y1="480" x2="136" y2="480" stroke="{p["accent"]}" stroke-width="1.4" marker-end="url(#{pre}-arrow-accent)"/>')
+    # labels
+    o.append(label(p, 278, 176, "CLICK OR R KEY", p["muted"]))
+    o.append(label(p, 568, 224, "SORTPAYLOAD", p["link"]))
+    for y, t in loops:
         w = w4(mono_w(t) + 12)
-        return (f'<rect x="760" y="{y+6}" width="{w}" height="12" rx="2" fill="{p["paper"]}"/>'
-                f'<text x="764" y="{y+15}" fill="{p["muted"]}" font-size="8" font-family="{MONO}" letter-spacing="0.08em">{t}</text>')
-    steps = [
-        f'<line x1="136" y1="176" x2="420" y2="176" stroke="{p["muted"]}" stroke-width="1.2" marker-end="url(#{pre}-arrow)"/>'
-        + label(p, 278, 176, "CLICK OR R KEY", p["muted"]),
-        f'<line x1="428" y1="224" x2="708" y2="224" stroke="{p["link"]}" stroke-width="1.2" marker-end="url(#{pre}-arrow-link)"/>'
-        + label(p, 568, 224, "SORTPAYLOAD", p["link"]),
-        *[f'<path d="M 716 {y} L 752 {y} L 752 {y+24} L 716 {y+24}" fill="none" stroke="{p["muted"]}" stroke-width="1.2" marker-end="url(#{pre}-arrow)"/>'
-          + loop_label(y, t) for y, t in loops],
-        f'<line x1="708" y1="432" x2="428" y2="432" stroke="{p["muted"]}" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#{pre}-arrow)"/>'
-        + label(p, 568, 432, "UPDATED SLOTS", p["muted"]),
-        f'<line x1="420" y1="480" x2="136" y2="480" stroke="{p["accent"]}" stroke-width="1.4" marker-end="url(#{pre}-arrow-accent)"/>'
-        + label(p, 278, 480, "SECTION SORTED", p["accent"]),
-    ]
-    o += [f'<g data-step="{i}">{g}</g>' for i, g in enumerate(steps, 1)]
+        o.append(f'<rect x="760" y="{y+6}" width="{w}" height="12" rx="2" fill="{p["paper"]}"/>'
+                 f'<text x="764" y="{y+15}" fill="{p["muted"]}" font-size="8" font-family="{MONO}" letter-spacing="0.08em">{t}</text>')
+    o.append(label(p, 568, 432, "UPDATED SLOTS", p["muted"]))
+    o.append(label(p, 278, 480, "SECTION SORTED", p["accent"]))
     # callout
     o.append(f'<text x="688" y="300" fill="{p["muted"]}" font-size="14" font-style="italic" font-family="{SERIF}" text-anchor="end">Chest or main inventory only;</text>')
     o.append(f'<text x="688" y="318" fill="{p["muted"]}" font-size="14" font-style="italic" font-family="{SERIF}" text-anchor="end">the hotbar is never touched.</text>')
