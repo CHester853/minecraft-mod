@@ -5,6 +5,7 @@ Quality-of-life Fabric mods for Minecraft 26.4. One folder per mod.
 | Mod | What it does |
 |-----|--------------|
 | [`inventory-sort/`](inventory-sort/README.md) | Sort a chest or your inventory with a button or the `R` key. Never touches the hotbar. |
+| [`auto-refill/`](auto-refill/README.md) | When the item in your hand runs out or breaks, the next one from your inventory takes its place. |
 
 ## Build
 
@@ -24,9 +25,9 @@ Fabric only needs to be set up once. After that, adding a mod means copying its 
 1. **Back up your world.** Copy its folder from `saves/` (see the table below) to somewhere safe.
 2. **Install Fabric Loader.** Download the [Fabric installer](https://fabricmc.net/use/installer/) and open it. Pick Minecraft **26.4**, keep the other defaults, and click **Install**. This adds a `fabric-loader-26.4` profile to the Minecraft Launcher.
 3. **Download [Fabric API](https://modrinth.com/mod/fabric-api)** for 26.4. Mods in this repo need it.
-4. **Copy two jars into the `mods/` folder** (create it if it doesn't exist):
+4. **Copy the jars into the `mods/` folder** (create it if it doesn't exist):
    - `fabric-api-<version>.jar`
-   - `inventory-sort/build/libs/inventory-sort-1.0.0.jar` (from [Build](#build))
+   - the mods you want, from [Build](#build): `inventory-sort/build/libs/inventory-sort-1.0.0.jar`, `auto-refill/build/libs/auto-refill-1.0.0.jar`
 5. **Play.** In the Minecraft Launcher, pick the `fabric-loader-26.4` profile, click **Play**, and open your world.
 
 | OS | Minecraft folder (`mods/` and `saves/` live here) |
@@ -37,7 +38,7 @@ Fabric only needs to be set up once. After that, adding a mod means copying its 
 
 To play without mods, pick the normal **Latest release** profile. The same world opens in both.
 
-For a server: the server must run Fabric on 26.4; copy the same two jars into the server's `mods/` folder.
+For a server: the server must run Fabric on 26.4; copy the same jars into the server's `mods/` folder.
 
 ## License
 
