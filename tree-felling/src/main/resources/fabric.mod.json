@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "tree-felling",
+	"version": "${version}",
+	"name": "Tree Felling",
+	"description": "Arm with 5 quick sneak taps while holding an axe, then break one log to bring the whole tree down.",
+	"authors": ["CHester853"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["io.github.chester853.treefelling.TreeFellingMod"],
+		"client": ["io.github.chester853.treefelling.client.TreeFellingClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
