@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -17,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 public class TreeFellingMod implements ModInitializer {
 	public static final String MOD_ID = "tree-felling";
 
-	/** Keyed on the player object: a respawned or rejoined player is a new object and starts idle. */
+	/** Entity equality is by entity id, and a respawned player keeps its id, so death is reset explicitly below. */
 	private static final Map<ServerPlayer, Charge> CHARGES = new WeakHashMap<>();
 	private static final Map<ServerPlayer, Boolean> LAST_SHIFT = new WeakHashMap<>();
 	/** Each extra log fires the break event again; this stops it from starting a nested felling. */
@@ -42,6 +43,11 @@ public class TreeFellingMod implements ModInitializer {
 				LAST_SHIFT.put(player, shift);
 				if (charge.tick(now) | changed) send(player, charge);
 			}
+		});
+
+		// Dying clears the charge; the new Charge's first tick then clears the client's ring.
+		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+			if (!alive) CHARGES.remove(newPlayer);
 		});
 
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
