@@ -8,6 +8,8 @@ final class Charge {
 	private long lastPress;
 	/** Tick the arm runs out; 0 = not armed. */
 	private long armedUntil;
+	/** True until the first tick, so a new player (respawn) clears a ring the client may still show. */
+	private boolean fresh = true;
 
 	/** One press of sneak. Returns true if the ring changed. */
 	boolean press(long now, boolean holdingAxe) {
@@ -28,7 +30,8 @@ final class Charge {
 
 	/** Drops a stale count and an expired arm. Returns true if anything changed. */
 	boolean tick(long now) {
-		boolean changed = false;
+		boolean changed = fresh;
+		fresh = false;
 		if (taps > 0 && now - lastPress > GAP) {
 			taps = 0;
 			changed = true;

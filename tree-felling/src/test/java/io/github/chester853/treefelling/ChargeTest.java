@@ -63,9 +63,18 @@ class ChargeTest {
 	void staleCountClearsOnTick() {
 		Charge c = new Charge();
 		c.press(0, true);
+		c.tick(0); // the server ticks right after each press
 		assertFalse(c.tick(10));
 		assertTrue(c.tick(11));
 		assertEquals(0, c.taps());
+	}
+
+	/** A respawned player gets a new Charge; its first tick must report so the client's stale ring is cleared. */
+	@Test
+	void freshChargeReportsOnFirstTick() {
+		Charge c = new Charge();
+		assertTrue(c.tick(1000));
+		assertFalse(c.tick(1001));
 	}
 
 	@Test

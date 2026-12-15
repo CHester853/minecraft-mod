@@ -63,7 +63,7 @@ Runs on the server. Works in single-player and on any Fabric server with the mod
 From the repo root:
 
 ```bash
-./gradlew :tree-felling:test       # 14 unit tests (tap timing, tree search, leaf rule)
+./gradlew :tree-felling:test       # 15 unit tests (tap timing, tree search, leaf rule)
 ./gradlew :tree-felling:runClient  # launch Minecraft with the mod
 ./gradlew :tree-felling:build      # jar in tree-felling/build/libs/
 ```

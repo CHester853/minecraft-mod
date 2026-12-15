@@ -39,3 +39,7 @@ replay_*.log
 *.hprof
 *.jfr
 .superpowers/
+
+# run logs (gradle test/runClient)
+
+logs/
