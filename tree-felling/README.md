@@ -48,6 +48,22 @@ Leaves are not cleared. They decay on their own, as usual.
 
 Runs on the server. Works in single-player and on any Fabric server with the mod installed. Players who don't have the mod can still fell trees on that server; they just don't see the ring.
 
+## How it works
+
+The server watches your sneak key, counts the taps, and tells your game what the ring should show. When you break a log while armed, the server finds the rest of the tree and breaks each log as if you had chopped it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/sequence-dark.png">
+  <img alt="Sequence: you tap sneak five times, your game sends the sneak key to the server, the server counts the taps and sends the ring state back so your game draws the ring; then you break a log, the server finds the tree and breaks each log, and the tree falls while the ring clears." src="docs/sequence-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.png">
+  <img alt="When breaking a log fells the whole tree: only if the ring is armed, an axe is in your main hand, and the logs look like a tree (natural leaves touch them, 256 logs or fewer). Otherwise one log breaks like vanilla and the ring stays armed. The axe pays 1 durability per log and felling stops at 1 left." src="docs/flow-light.png">
+</picture>
+
+*Diagram sources: [`docs/diagrams/gen.py`](docs/diagrams/gen.py). Edit the labels there when the logic changes, regenerate the HTML, then export to PNG.*
+
 ## Code map
 
 | File | Role |
