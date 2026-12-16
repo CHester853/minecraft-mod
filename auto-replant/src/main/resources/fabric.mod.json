@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "auto-replant",
+	"version": "${version}",
+	"name": "Auto Replant",
+	"description": "Harvesting a grown crop replants it for you.",
+	"authors": ["CHester853"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["io.github.chester853.autoreplant.AutoReplantMod"],
+		"client": ["io.github.chester853.autoreplant.client.AutoReplantClient"]
+	},
+	"mixins": [
+		{
+			"config": "auto-replant.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

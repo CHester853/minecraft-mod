@@ -1,0 +1,6 @@
+{
+	"button.auto-replant.on": "Protect young crops: ON",
+	"button.auto-replant.on.hint": "Unripe crops cannot be broken",
+	"button.auto-replant.off": "Protect young crops: OFF",
+	"button.auto-replant.off.hint": "Unripe crops break normally"
+}
