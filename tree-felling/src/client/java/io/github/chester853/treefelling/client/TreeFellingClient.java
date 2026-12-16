@@ -18,9 +18,12 @@ public class TreeFellingClient implements ClientModInitializer {
 	private static final int ARMED = 600, TAPS = 5, INNER = 8, OUTER = 10;
 	private static final int WHITE = 0xFFFFFFFF, GREEN = 0xFF4CD137, YELLOW = 0xFFF5D020, RED = 0xFFFF3B30;
 	private static final int TRACK = 0x59000000;
+	/** Flash length in ticks (0.4 s) after the ring arms or re-arms. */
+	private static final int FLASH = 8;
 
 	private static ChargePayload last = new ChargePayload(0, 0);
 	private static long receivedAt;
+	private static long flashAt = -FLASH;
 	private static float partialTick;
 
 	@Override
@@ -28,6 +31,8 @@ public class TreeFellingClient implements ClientModInitializer {
 		ClientPlayNetworking.registerGlobalReceiver(ChargePayload.TYPE, (payload, context) -> {
 			last = payload;
 			receivedAt = gameTime();
+			// A full window is only ever sent on the tick the fifth tap arms it.
+			if (payload.armedTicksLeft() == ARMED) flashAt = receivedAt;
 		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> last = new ChargePayload(0, 0));
 
@@ -64,10 +69,16 @@ public class TreeFellingClient implements ClientModInitializer {
 		}
 		if (fill <= 0) return;
 
+		boolean flash = gameTime() - flashAt + partialTick < FLASH;
+		int inner = flash ? INNER - 1 : INNER, outer = flash ? OUTER + 1 : OUTER;
 		int cx = graphics.guiWidth() / 2, cy = graphics.guiHeight() / 2;
-		for (int dy = -OUTER; dy < OUTER; dy++) for (int dx = -OUTER; dx < OUTER; dx++) {
+		for (int dy = -outer; dy < outer; dy++) for (int dx = -outer; dx < outer; dx++) {
 			double x = dx + 0.5, y = dy + 0.5, d = Math.sqrt(x * x + y * y);
-			if (d < INNER || d >= OUTER) continue;
+			if (d < inner || d >= outer) continue;
+			if (flash) {
+				graphics.fill(cx + dx, cy + dy, cx + dx + 1, cy + dy + 1, WHITE);
+				continue;
+			}
 			// Clockwise from 12 o'clock, 0..1.
 			double a = (Math.atan2(x, -y) / (2 * Math.PI) + 1) % 1;
 			graphics.fill(cx + dx, cy + dy, cx + dx + 1, cy + dy + 1, a < fill ? colour : TRACK);

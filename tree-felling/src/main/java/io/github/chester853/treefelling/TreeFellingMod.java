@@ -57,17 +57,12 @@ public class TreeFellingMod implements ModInitializer {
 			List<BlockPos> logs = TreeFinder.find(pos,
 					p -> TreeFinder.isLog(level.getBlockState(p)),
 					p -> TreeFinder.isNaturalLeaf(level.getBlockState(p)));
-			if (logs.isEmpty()) return;
-			if (fell(sp, logs) > 0) {
-				charge.consume();
-				send(sp, charge);
-			}
+			if (!logs.isEmpty()) fell(sp, logs);
 		});
 	}
 
 	/** Breaks logs nearest first as the player would, stopping before the axe would break. */
-	private static int fell(ServerPlayer player, List<BlockPos> logs) {
-		int broken = 0;
+	private static void fell(ServerPlayer player, List<BlockPos> logs) {
 		felling = true;
 		try {
 			for (BlockPos p : logs) {
@@ -75,12 +70,11 @@ public class TreeFellingMod implements ModInitializer {
 				if (!isAxe(axe)) break;
 				if (!player.hasInfiniteMaterials() && axe.isDamageableItem()
 						&& axe.getMaxDamage() - axe.getDamageValue() <= 1) break;
-				if (player.gameMode.destroyBlock(p)) broken++;
+				player.gameMode.destroyBlock(p);
 			}
 		} finally {
 			felling = false;
 		}
-		return broken;
 	}
 
 	private static boolean isAxe(ItemStack stack) {
