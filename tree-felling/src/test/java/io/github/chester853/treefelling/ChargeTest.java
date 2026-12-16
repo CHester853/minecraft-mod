@@ -44,10 +44,23 @@ class ChargeTest {
 	}
 
 	@Test
-	void pressesWhileArmedDoNothing() {
+	void fiveTapsWhileArmedResetWindow() {
 		Charge c = armedAt40();
-		for (long t = 100; t <= 140; t += 10) assertFalse(c.press(t, t % 20 == 0));
-		assertEquals(500, c.armedTicksLeft(140));
+		for (long t = 100; t <= 130; t += 10) assertTrue(c.press(t, true));
+		assertEquals(4, c.taps());
+		assertEquals(510, c.armedTicksLeft(130));
+		c.press(140, true);
+		assertEquals(600, c.armedTicksLeft(140));
+		assertEquals(0, c.taps());
+	}
+
+	@Test
+	void pressWithoutAxeWhileArmedKeepsWindow() {
+		Charge c = armedAt40();
+		c.press(100, true);
+		c.press(105, false);
+		assertEquals(0, c.taps());
+		assertTrue(c.armed(105));
 	}
 
 	@Test
@@ -75,13 +88,5 @@ class ChargeTest {
 		Charge c = new Charge();
 		assertTrue(c.tick(1000));
 		assertFalse(c.tick(1001));
-	}
-
-	@Test
-	void consumeDisarms() {
-		Charge c = armedAt40();
-		c.consume();
-		assertFalse(c.armed(41));
-		assertEquals(0, c.armedTicksLeft(41));
 	}
 }

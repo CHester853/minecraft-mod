@@ -18,7 +18,7 @@ def sequence(p, pre):
     o = [svg_open(pre, "0 0 960 648", SEQ_TITLE,
          "Sequence diagram: you tap sneak five times, your game sends the sneak key to the server, the server counts the taps "
          "and sends the ring state back so your game draws the ring; then you break a log, the server finds the tree and "
-         "breaks each log, and the tree falls while the ring clears."),
+         "breaks each log, and the tree falls while the ring stays armed for 30 seconds."),
          defs(p, pre), f'<rect width="960" height="648" fill="{p["paper"]}"/>']
     for cx in (136, 424, 712):
         o.append(f'<line x1="{cx}" y1="128" x2="{cx}" y2="568" stroke="rgba({p["rgb"]},0.22)" stroke-width="1" stroke-dasharray="3,3"/>')
@@ -35,7 +35,6 @@ def sequence(p, pre):
     # felling
     line(136, 368, 420, p["muted"], "arrow")
     line(428, 400, 708, p["link"], "arrow-link")
-    line(708, 520, 428, p["muted"], "arrow", ' stroke-dasharray="5,4"')
     o.append(f'<line x1="420" y1="552" x2="136" y2="552" stroke="{p["accent"]}" stroke-width="1.4" marker-end="url(#{pre}-arrow-accent)"/>')
     loops = [(232, "COUNT TAPS"), (424, "FIND TREE"), (464, "BREAK EACH LOG")]
     for y, _ in loops:
@@ -44,10 +43,9 @@ def sequence(p, pre):
     o.append(label(p, 278, 176, "SNEAK ×5", p["muted"]))
     o.append(label(p, 568, 208, "SNEAK KEY", p["link"]))
     o.append(label(p, 568, 288, "RING STATE", p["link"]))
-    o.append(label(p, 278, 320, "RING FILLS", p["muted"]))
+    o.append(label(p, 278, 320, "RING FLASHES", p["muted"]))
     o.append(label(p, 278, 368, "BREAK A LOG", p["muted"]))
     o.append(label(p, 568, 400, "BLOCK BROKEN", p["link"]))
-    o.append(label(p, 568, 520, "RING OFF", p["muted"]))
     o.append(label(p, 278, 552, "TREE FALLS", p["accent"]))
     for y, t in loops:
         w = w4(mono_w(t) + 12)
@@ -61,7 +59,7 @@ def sequence(p, pre):
     o.append(node(p, 336, 72, 176, 56, "CLIENT", "Your game", ["draws the ring"], "backend"))
     o.append(node(p, 624, 72, 176, 56, "SERVER", "Server", ["counts taps · fells"], "focal"))
     o.append(legend(p, pre, 588, [(40, "focal", "Does the felling"), (176, "bar", "Busy"), (264, "link", "Network packet"),
-                                  (408, "return", "Reply"), (512, "accent", "Result you see")]))
+                                  (408, "accent", "Result you see")]))
     o.append("</svg>")
     return "".join(o)
 
@@ -86,10 +84,10 @@ def flow(p, pre):
     o.append(f'<line x1="{fx}" y1="{y1+88}" x2="{fx}" y2="{y2}" stroke="{p["accent"]}" stroke-width="1.4" marker-end="url(#{pre}-arrow-accent)"/>')
     # boxes
     o.append(node(p, xs[0], y1, w, 88, "YOU", "Break a log", ["any log or stem"], "input"))
-    o.append(node(p, xs[1], y1, w, 88, "01", "Ring armed?", ["5 quick taps,", "under 30 s ago"], "backend"))
+    o.append(node(p, xs[1], y1, w, 88, "01", "Ring armed?", ["5 quick taps in", "the last 30 s"], "backend"))
     o.append(node(p, xs[2], y1, w, 88, "02", "Axe in hand?", ["main hand", "any axe"], "backend"))
     o.append(node(p, xs[3], y1, w, 88, "03", "Looks like a tree?", ["natural leaves touch", "256 logs or fewer"], "backend"))
-    o.append(node(p, xs[4], y1, w, 88, "FELL", "Whole tree falls", ["nearest log first", "ring clears"], "focal"))
+    o.append(node(p, xs[4], y1, w, 88, "FELL", "Whole tree falls", ["nearest log first", "ring stays armed"], "focal"))
     o.append(node(p, xs[1], y2, 512, 88, "OTHERWISE", "One log breaks, like vanilla", ["the ring stays armed"], "backend"))
     o.append(node(p, xs[4], y2, w, 88, "AXE", "1 durability a log", ["stops at 1 left;", "the top stays up"], "backend"))
     o.append(f'<text x="40" y="324" fill="{p["muted"]}" font-size="14" font-style="italic" font-family="{SERIF}">A tree is every log connected to the one you broke, diagonals included.</text>')

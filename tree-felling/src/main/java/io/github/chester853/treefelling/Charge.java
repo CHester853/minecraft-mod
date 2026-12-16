@@ -11,9 +11,8 @@ final class Charge {
 	/** True until the first tick, so a new player (respawn) clears a ring the client may still show. */
 	private boolean fresh = true;
 
-	/** One press of sneak. Returns true if the ring changed. */
+	/** One press of sneak. Five quick taps arm, or re-arm to a full window while armed. Returns true if the ring changed. */
 	boolean press(long now, boolean holdingAxe) {
-		if (armed(now)) return false;
 		if (!holdingAxe) {
 			boolean changed = taps != 0;
 			taps = 0;
@@ -45,10 +44,6 @@ final class Charge {
 
 	boolean armed(long now) {
 		return armedUntil != 0 && now < armedUntil;
-	}
-
-	void consume() {
-		armedUntil = 0;
 	}
 
 	int taps() {
