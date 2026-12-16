@@ -1,13 +1,13 @@
 # Tree Felling
 
-Tap sneak 5 times quickly while holding an axe, then break one log: the whole tree comes down.
+Tap sneak 5 times quickly while holding an axe: for 30 seconds, breaking one log brings the whole tree down.
 
 ## How to use it
 
 1. Hold an axe.
 2. Tap sneak (Shift) 5 times, each tap within half a second of the last. A ring around the crosshair fills one fifth per tap.
-3. The ring is now armed for 30 seconds and drains as time runs out.
-4. Break any log of a tree with an axe. Every log of that tree breaks and drops, and the ring disappears.
+3. The ring flashes white, then stays armed for 30 seconds and drains as time runs out.
+4. Break any log of a tree with an axe. Every log of that tree breaks and drops. Keep going: every tree you chop while the ring is up falls the same way.
 
 Without an armed ring, logs break one at a time as usual.
 
@@ -22,9 +22,9 @@ Without an armed ring, logs break one at a time as usual.
 Rules:
 
 - Taps only count with an axe in your main hand. A tap with anything else empties the ring. Normal sneaking (holding Shift) never charges it.
-- Tapping while armed does nothing. It does not restart the 30 s.
-- One charge fells one tree.
-- Breaking a log while armed but holding something other than an axe breaks one log, and the ring stays armed.
+- Tapping 5 times again while armed restarts the 30 s, and the ring flashes again.
+- A tap without an axe while armed does not cancel it.
+- Breaking a log while armed but holding something other than an axe breaks one log.
 
 ## What counts as a tree
 
@@ -54,7 +54,7 @@ The server watches your sneak key, counts the taps, and tells your game what the
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/sequence-dark.png">
-  <img alt="Sequence: you tap sneak five times, your game sends the sneak key to the server, the server counts the taps and sends the ring state back so your game draws the ring; then you break a log, the server finds the tree and breaks each log, and the tree falls while the ring clears." src="docs/sequence-light.png">
+  <img alt="Sequence: you tap sneak five times, your game sends the sneak key to the server, the server counts the taps and sends the ring state back so your game draws the ring; then you break a log, the server finds the tree and breaks each log, and the tree falls while the ring stays armed for the next tree." src="docs/sequence-light.png">
 </picture>
 
 <picture>
