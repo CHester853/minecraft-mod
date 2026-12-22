@@ -1,6 +1,7 @@
 package io.github.chester853.inventorysort.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import io.github.chester853.inventorysort.DepositPayload;
 import io.github.chester853.inventorysort.InventorySortMod;
 import io.github.chester853.inventorysort.Sections;
 import io.github.chester853.inventorysort.SortPayload;
@@ -37,6 +38,9 @@ public class InventorySortClient implements ClientModInitializer {
 	private static final WidgetSprites SPRITES = new WidgetSprites(
 			Identifier.fromNamespaceAndPath(InventorySortMod.MOD_ID, "sort"),
 			Identifier.fromNamespaceAndPath(InventorySortMod.MOD_ID, "sort_highlighted"));
+	private static final WidgetSprites DEPOSIT_SPRITES = new WidgetSprites(
+			Identifier.fromNamespaceAndPath(InventorySortMod.MOD_ID, "deposit"),
+			Identifier.fromNamespaceAndPath(InventorySortMod.MOD_ID, "deposit_highlighted"));
 
 	private static KeyMapping sortKey;
 
@@ -59,6 +63,8 @@ public class InventorySortClient implements ClientModInitializer {
 			Screens.getWidgets(screen).add(playerButton);
 			ImageButton containerButton = storage ? button(false) : null;
 			if (containerButton != null) Screens.getWidgets(screen).add(containerButton);
+			ImageButton depositButton = storage && ClientPlayNetworking.canSend(DepositPayload.TYPE) ? depositButton() : null;
+			if (depositButton != null) Screens.getWidgets(screen).add(depositButton);
 
 			// Re-place every frame: the recipe book moves the survival inventory sideways.
 			ScreenEvents.beforeExtract(screen).register((scr, graphics) -> {
@@ -69,6 +75,10 @@ public class InventorySortClient implements ClientModInitializer {
 				if (containerButton != null) {
 					containerButton.setX(x);
 					containerButton.setY(top + a.inventorySort$titleLabelY() - 2);
+				}
+				if (depositButton != null) {
+					depositButton.setX(x - SIZE - 2);
+					depositButton.setY(playerButton.getY());
 				}
 			});
 
@@ -92,6 +102,14 @@ public class InventorySortClient implements ClientModInitializer {
 				btn -> ClientPlayNetworking.send(new SortPayload(playerInventory)),
 				Component.translatable("button.inventory-sort.sort"));
 		b.setTooltip(Tooltip.create(Component.translatable("button.inventory-sort.sort")));
+		return b;
+	}
+
+	private static ImageButton depositButton() {
+		ImageButton b = new ImageButton(0, 0, SIZE, SIZE, DEPOSIT_SPRITES,
+				btn -> ClientPlayNetworking.send(new DepositPayload()),
+				Component.translatable("button.inventory-sort.deposit"));
+		b.setTooltip(Tooltip.create(Component.translatable("button.inventory-sort.deposit")));
 		return b;
 	}
 

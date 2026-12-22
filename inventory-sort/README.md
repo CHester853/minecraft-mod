@@ -1,6 +1,6 @@
 # Inventory Sort
 
-Sort a chest or your inventory with one click or one key press. Stacks merge, similar items group together, and your hotbar never moves.
+Sort a chest or your inventory with one click or one key press. Stacks merge, similar items group together, and your hotbar never moves. A second button drops your matching items into the open chest.
 
 ![Sorting the inventory, then a chest, then the inventory below it](docs/demo.gif)
 
@@ -10,6 +10,7 @@ Sort a chest or your inventory with one click or one key press. Stacks merge, si
   - Survival inventory (`E`): one button, top-right of your 27 main slots.
   - Chest open: two buttons, one for the chest and one for your inventory.
 - **Sort key** `R` (rebind under *Controls → Inventory Sort*): sorts the section under your mouse. Over the hotbar, armor, crafting grid, or empty space it does nothing. While you type in a search box, `R` just types. While the recipe book is open, `R` keeps Minecraft's own "repeat last recipe" action and does not sort (the buttons still work).
+- **Quick deposit button** (↑ icon) left of your inventory's sort button, on chest screens only. It moves every stack in your 27 main slots that could stack with something already in the chest. Partial chest stacks fill first, then empty slots. If the chest fills up, the rest stays with you. Renamed, enchanted, or damaged items move only when an identical stack is already in the chest. The hotbar never moves. There is no key for it.
 - **Merges** half stacks into full ones. Renamed or enchanted items never merge with plain ones.
 - **Groups** items: blocks, then tools/weapons/armor, then food, then everything else. Inside a group, items follow Minecraft's item order, larger stacks first.
 - **Hidden** on servers without the mod and for spectators.
@@ -44,9 +45,11 @@ The sort runs on the server, which owns the real copy of your items. In single-p
 | File | Role |
 |------|------|
 | `src/main/.../Sorter.java` | Pure merge + order logic. Never mutates its input. |
+| `src/main/.../Depositor.java` | Pure quick-deposit logic: moves matching stacks into the container's list. |
 | `src/main/.../Sections.java` | Which slots of an open screen form a section; rejects non-storage screens. |
 | `src/main/.../SortPayload.java` | The one-field packet the client sends. |
-| `src/main/.../InventorySortMod.java` | Server side: receives the packet, sorts, sends the result back. |
+| `src/main/.../DepositPayload.java` | The empty packet the deposit button sends. |
+| `src/main/.../InventorySortMod.java` | Server side: receives either packet, sorts or deposits, sends the result back. |
 | `src/client/.../InventorySortClient.java` | Buttons, `R` key, which section the mouse is over. |
 | `src/client/.../mixin/ContainerScreenAccessor.java` | Reads screen position and hovered slot from Minecraft's screen class. |
 
@@ -55,7 +58,7 @@ The sort runs on the server, which owns the real copy of your items. In single-p
 From the repo root:
 
 ```bash
-./gradlew :inventory-sort:test       # 9 unit tests (sort logic, sections, hotbar)
+./gradlew :inventory-sort:test       # 16 unit tests (sort logic, deposit, sections, hotbar)
 ./gradlew :inventory-sort:runClient  # launch Minecraft with the mod
 ./gradlew :inventory-sort:build      # jar in inventory-sort/build/libs/
 ```
