@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "death-waypoint",
+	"version": "${version}",
+	"name": "Death Waypoint",
+	"description": "Shows the way back to your last death and how long your items have before they despawn.",
+	"authors": ["CHester853"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["io.github.chester853.deathwaypoint.DeathWaypointMod"],
+		"client": ["io.github.chester853.deathwaypoint.client.DeathWaypointClient"]
+	},
+	"mixins": ["death-waypoint.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
