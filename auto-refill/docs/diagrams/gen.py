@@ -85,7 +85,7 @@ def flow(p, pre):
         for x, (tag, name, subs, kind) in zip(xs[1:], steps):
             o.append(node(p, x, y, 184, 88, tag, name, subs, kind))
     o.append(f'<text x="508" y="320" fill="{p["muted"]}" font-size="14" font-style="italic" font-family="{SERIF}">Nothing matches? The slot stays empty.</text>')
-    o.append(f'<text x="508" y="338" fill="{p["muted"]}" font-size="14" font-style="italic" font-family="{SERIF}">Main inventory is searched before the hotbar.</text>')
+    o.append(f'<text x="508" y="338" fill="{p["muted"]}" font-size="14" font-style="italic" font-family="{SERIF}">Only the main inventory is searched, never the hotbar.</text>')
     o.append(legend(p, pre, 408, [(40, "input", "What ran out"), (168, "backend", "Try in order"), (296, "focal", "Fallback rule"),
                                   (424, "arrow", "None found: try next")]))
     o.append("</svg>")

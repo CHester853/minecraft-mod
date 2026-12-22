@@ -17,7 +17,7 @@ Foods that are never picked as a stand-in: rotten flesh, spider eye, pufferfish,
 
 Names you set with an anvil are ignored. Renamed torches, food or tools refill from plain ones and the other way round. Other differences still count: a Potion of Swiftness never replaces a Potion of Healing.
 
-The main inventory is searched before the hotbar, so your hotbar layout stays put.
+Only the main inventory is searched, never the hotbar, so your hotbar layout stays put. If the main inventory has no match, the slot stays empty.
 
 Dropping an item (Q) or moving it by hand does not trigger a refill.
 
@@ -41,7 +41,7 @@ Every server tick the mod remembers what is in your main hand and offhand. On th
 
 *Diagram sources: [`docs/diagrams/gen.py`](docs/diagrams/gen.py). Edit the labels there when the logic changes, regenerate the HTML, then export to PNG.*
 
-Each step searches your main inventory first, then the hotbar. The stack in your main hand is never moved into your offhand.
+Each step searches only your main inventory, never the hotbar. The stack in your main hand is never moved into your offhand.
 
 ## Code map
 

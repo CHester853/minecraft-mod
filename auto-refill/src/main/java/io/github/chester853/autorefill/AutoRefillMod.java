@@ -48,7 +48,6 @@ public class AutoRefillMod implements ModInitializer {
 		if (h.stack().isEmpty() || !inv.getItem(h.slot()).isEmpty() || uses(player, h.stack()) == h.uses()) return;
 		List<ItemStack> slots = new ArrayList<>(Inventory.INVENTORY_SIZE);
 		for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) slots.add(inv.getItem(i));
-		slots.set(inv.getSelectedSlot(), ItemStack.EMPTY); // never steal the main-hand stack to refill the offhand
 		int from = Refill.pick(slots, h.stack());
 		if (from >= 0) inv.setItem(h.slot(), inv.removeItemNoUpdate(from));
 	}

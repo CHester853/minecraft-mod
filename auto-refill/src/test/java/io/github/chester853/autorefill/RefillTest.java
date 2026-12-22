@@ -107,11 +107,11 @@ class RefillTest {
 	}
 
 	@Test
-	void mainInventoryBeforeHotbar() {
+	void neverTakesFromHotbar() {
 		List<ItemStack> slots = inv(s(Items.TORCH));
 		slots.set(2, s(Items.TORCH));
 		assertEquals(9, Refill.pick(slots, s(Items.TORCH)));
 		slots.set(9, ItemStack.EMPTY);
-		assertEquals(2, Refill.pick(slots, s(Items.TORCH)));
+		assertEquals(-1, Refill.pick(slots, s(Items.TORCH)));
 	}
 }

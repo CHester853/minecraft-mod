@@ -23,13 +23,12 @@ public final class Refill {
 
 	/**
 	 * Index into {@code slots} (laid out like {@code Inventory}) of the best replacement for {@code gone},
-	 * or -1. Searches the main inventory before the hotbar so the hotbar layout stays put.
+	 * or -1. Searches only the main inventory (9..35), never the hotbar, so the hotbar layout stays put.
 	 */
 	public static int pick(List<ItemStack> slots, ItemStack gone) {
 		int best = -1;
 		long bestScore = NO;
-		for (int n = 0; n < 36; n++) {
-			int i = (n + 9) % 36; // 9..35, then 0..8
+		for (int i = 9; i < 36; i++) {
 			long s = score(gone, slots.get(i));
 			if (s < bestScore) {
 				best = i;
