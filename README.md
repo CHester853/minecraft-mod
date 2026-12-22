@@ -30,7 +30,7 @@ Fabric only needs to be set up once. After that, adding a mod means copying its 
 3. **Download [Fabric API](https://modrinth.com/mod/fabric-api)** for 26.4. Mods in this repo need it.
 4. **Copy the jars into the `mods/` folder** (create it if it doesn't exist):
    - `fabric-api-<version>.jar`
-   - the mods you want, from [Build](#build): `inventory-sort/build/libs/inventory-sort-1.1.0.jar`, `auto-refill/build/libs/auto-refill-1.0.1.jar`, `tree-felling/build/libs/tree-felling-1.1.1.jar`, `auto-replant/build/libs/auto-replant-1.0.0.jar`, `death-waypoint/build/libs/death-waypoint-1.0.0.jar`
+   - the mods you want, from [Build](#build): `inventory-sort/build/libs/inventory-sort-1.1.0.jar`, `auto-refill/build/libs/auto-refill-1.0.2.jar`, `tree-felling/build/libs/tree-felling-1.1.1.jar`, `auto-replant/build/libs/auto-replant-1.0.0.jar`, `death-waypoint/build/libs/death-waypoint-1.0.0.jar`
 5. **Play.** In the Minecraft Launcher, pick the `fabric-loader-26.4` profile, click **Play**, and open your world.
 
 | OS | Minecraft folder (`mods/` and `saves/` live here) |

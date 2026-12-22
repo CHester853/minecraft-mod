@@ -102,6 +102,18 @@ class RefillTest {
 	}
 
 	@Test
+	void sameFoodSmallestStackFirst() {
+		assertEquals(10, Refill.pick(inv(new ItemStack(Items.BREAD, 20), new ItemStack(Items.BREAD, 3),
+				s(Items.DRIED_KELP)), s(Items.BREAD)));
+	}
+
+	@Test
+	void otherFoodSmallestStackBeforeLeastFilling() {
+		assertEquals(10, Refill.pick(inv(new ItemStack(Items.DRIED_KELP, 40), new ItemStack(Items.COOKED_BEEF, 3)),
+				s(Items.BREAD)));
+	}
+
+	@Test
 	void nonFoodNeverFallsBackToFood() {
 		assertEquals(-1, Refill.pick(inv(s(Items.BREAD)), s(Items.TORCH)));
 	}

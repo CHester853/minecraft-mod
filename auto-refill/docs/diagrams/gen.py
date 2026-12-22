@@ -58,7 +58,7 @@ def sequence(p, pre):
 def flow(p, pre):
     o = [svg_open(pre, "0 0 960 468", FLOW_TITLE,
          "Pick order: a broken tiered tool is replaced by the same tier, else the closest lower tier, else the closest higher tier; "
-         "food by the same food, else the least filling safe food; anything else by the same item. Anvil names are ignored; "
+         "food by the same food (smallest stack), else the smallest stack of safe food, ties to the least filling; anything else by the same item. Anvil names are ignored; "
          "if nothing matches the slot stays empty."),
          defs(p, pre), f'<rect width="960" height="468" fill="{p["paper"]}"/>']
     xs = [40, 272, 504, 736]
@@ -68,8 +68,8 @@ def flow(p, pre):
               ("02", "Closest lower tier", ["iron breaks,", "stone before wood"], "focal"),
               ("03", "Closest higher tier", ["only if none lower,", "diamond before netherite"], "backend")]),
         (160, ("RAN OUT", "Food", ["last one eaten", "main hand or offhand"], "input"),
-             [("01", "Same food", ["anvil name ignored", "bread for bread"], "backend"),
-              ("02", "Least filling food", ["skips harmful food", "and golden apples"], "focal")]),
+             [("01", "Same food", ["bread for bread", "smallest stack first"], "backend"),
+              ("02", "Smallest food stack", ["ties: least filling", "skips harmful food"], "focal")]),
         (280, ("RAN OUT", "Anything else", ["torches · blocks · arrows", "shears · bow · rod"], "input"),
              [("01", "Same item", ["same potion, same planks", "anvil name ignored"], "backend")]),
     ]

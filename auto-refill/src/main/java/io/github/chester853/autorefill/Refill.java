@@ -50,10 +50,13 @@ public final class Refill {
 			if (ct == tier) return 0;
 			return ct < tier ? tier - ct : (1L << 32) + ct - tier; // closest lower first, then closest higher
 		}
-		if (ItemStack.isSameItemSameComponents(unnamed(gone), unnamed(c))) return 0;
+		boolean isFood = gone.has(DataComponents.FOOD);
+		// Same food: smallest stack first (count <= 99, so always below any other food).
+		if (ItemStack.isSameItemSameComponents(unnamed(gone), unnamed(c))) return isFood ? c.getCount() : 0;
 		FoodProperties food = c.get(DataComponents.FOOD);
-		if (!gone.has(DataComponents.FOOD) || food == null || SKIP_FOOD.contains(c.getItem())) return NO;
-		return 1 + food.nutrition() * 10_000L + Math.round(food.saturation() * 10); // least filling first
+		if (!isFood || food == null || SKIP_FOOD.contains(c.getItem())) return NO;
+		// Other food: smallest stack first, then least filling (nutrition <= 20, saturation * 10 < 1000).
+		return 1_000 + c.getCount() * 1_000_000L + food.nutrition() * 1_000L + Math.round(food.saturation() * 10);
 	}
 
 	/** Anvil names don't count as a difference; everything else (potion type, enchantments, ...) does. */

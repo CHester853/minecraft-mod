@@ -10,7 +10,7 @@ When the item in your main hand or offhand runs out or breaks, the next matching
 |--------------|------------------|
 | Pickaxe, axe, shovel, hoe, sword, spear | Same kind of tool. Same tier first, then the closest lower tier, then the closest higher tier. |
 | Other breakable items (shears, bow, fishing rod, flint and steel, ...) | The same item. |
-| Food | The same food first. Then the least filling other food. |
+| Food | The same food first, smallest stack first. Then the smallest stack of other food; between stacks of the same size, the least filling. |
 | Anything else (torches, blocks, arrows, ...) | The exact same item. Spruce planks never replace oak planks. |
 
 Foods that are never picked as a stand-in: rotten flesh, spider eye, pufferfish, poisonous potato, raw chicken, suspicious stew, chorus fruit, golden apple, enchanted golden apple.
@@ -36,7 +36,7 @@ Every server tick the mod remembers what is in your main hand and offhand. On th
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.png">
-  <img alt="Pick order. Tiered tool: same tier, else closest lower tier, else closest higher tier. Food: same food, else least filling safe food. Anything else: same item. Anvil names ignored; nothing matches means the slot stays empty." src="docs/flow-light.png">
+  <img alt="Pick order. Tiered tool: same tier, else closest lower tier, else closest higher tier. Food: same food (smallest stack), else smallest stack of safe food, ties to least filling. Anything else: same item. Anvil names ignored; nothing matches means the slot stays empty." src="docs/flow-light.png">
 </picture>
 
 *Diagram sources: [`docs/diagrams/gen.py`](docs/diagrams/gen.py). Edit the labels there when the logic changes, regenerate the HTML, then export to PNG.*
@@ -55,7 +55,7 @@ Each step searches only your main inventory, never the hotbar. The stack in your
 From the repo root:
 
 ```bash
-./gradlew :auto-refill:test       # 11 unit tests (tiers, food, names, search order)
+./gradlew :auto-refill:test       # 13 unit tests (tiers, food, names, search order)
 ./gradlew :auto-refill:runClient  # launch Minecraft with the mod
 ./gradlew :auto-refill:build      # jar in auto-refill/build/libs/
 ```
