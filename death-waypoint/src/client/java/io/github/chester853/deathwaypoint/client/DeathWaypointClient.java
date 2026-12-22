@@ -47,6 +47,7 @@ public class DeathWaypointClient implements ClientModInitializer {
 		HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR,
 				Identifier.fromNamespaceAndPath(DeathWaypointMod.MOD_ID, "line"),
 				DeathWaypointClient::drawLine);
+		Beam.register();
 	}
 
 	/** The payload to show now, or null when nothing should be shown. */
