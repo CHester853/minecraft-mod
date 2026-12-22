@@ -65,6 +65,12 @@ public final class Waypoint {
 		if (items.containsKey(id)) items.put(id, new Item(id, ticksLeft, ticking));
 	}
 
+	/** The item couldn't be found, so its chunk isn't loaded: keep its time, but it isn't ageing. */
+	public void markUnloaded(UUID id) {
+		Item item = items.get(id);
+		if (item != null) items.put(id, new Item(id, item.ticksLeft(), false));
+	}
+
 	/** Vanilla stack merging discards {@code from}; its items now live in {@code into}. */
 	public void merged(UUID from, UUID into) {
 		if (items.remove(from) != null) items.putIfAbsent(into, new Item(into, -1, false));

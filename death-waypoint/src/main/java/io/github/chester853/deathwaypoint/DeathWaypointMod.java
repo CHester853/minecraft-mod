@@ -95,9 +95,13 @@ public class DeathWaypointMod implements ModInitializer {
 		ServerLevel level = server.getLevel(w.dimension());
 		if (level != null) {
 			for (UUID id : w.items()) {
-				// Not found means its chunk isn't loaded: keep the last value, which then reads as paused.
-				if (level.getEntity(id) instanceof ItemEntity item && item.getAge() >= 0) {
-					w.update(id, LIFETIME - item.getAge(), level.isPositionEntityTicking(item.blockPosition()));
+				if (level.getEntity(id) instanceof ItemEntity item) {
+					if (item.getAge() >= 0) {
+						w.update(id, LIFETIME - item.getAge(), level.isPositionEntityTicking(item.blockPosition()));
+					}
+				} else {
+					// Not found means its chunk isn't loaded: keep the last time, shown as paused.
+					w.markUnloaded(id);
 				}
 			}
 		}

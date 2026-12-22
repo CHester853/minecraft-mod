@@ -57,6 +57,15 @@ class WaypointTest {
 	}
 
 	@Test
+	void markUnloadedKeepsTimeAndPauses() {
+		Waypoint w = ab();
+		w.update(A, 1200, true);
+		w.markUnloaded(A);
+		assertEquals(1200, w.ticksLeft());
+		assertTrue(w.paused());
+	}
+
+	@Test
 	void unknownTimerIsMinusOne() {
 		assertEquals(-1, ab().ticksLeft());
 	}
