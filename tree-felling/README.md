@@ -5,7 +5,7 @@ Tap sneak 5 times quickly while holding an axe: for 30 seconds, breaking one log
 ## How to use it
 
 1. Hold an axe.
-2. Tap sneak (Shift) 5 times, each tap within half a second of the last. A ring around the crosshair fills one fifth per tap.
+2. Tap sneak (Shift) 5 times, each tap within half a second of the last. A ring around the crosshair appears on the second tap and fills one fifth per tap.
 3. The ring flashes white, then stays armed for 30 seconds and drains as time runs out.
 4. Break any log of a tree with an axe. Every log of that tree breaks and drops. Keep going: every tree you chop while the ring is up falls the same way.
 
@@ -14,7 +14,7 @@ Without an armed ring, logs break one at a time as usual.
 | Ring | Meaning |
 |------|---------|
 | Hidden | Nothing charged. |
-| White, filling | Charging: 1 to 4 taps so far. A pause of more than half a second empties it. |
+| White, filling | Charging: 2 to 4 taps so far. A single tap shows nothing, so a normal sneak stays quiet. A pause of more than half a second empties it. |
 | Green | Armed, more than 15 s left. |
 | Yellow | Armed, 15 to 5 s left. |
 | Red | Armed, last 5 s. |

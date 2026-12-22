@@ -64,7 +64,8 @@ public class TreeFellingClient implements ClientModInitializer {
 			fill = left;
 			colour = seconds > 15 ? GREEN : seconds > 5 ? YELLOW : RED;
 		} else {
-			fill = (float) last.taps() / TAPS;
+			// One tap is often just a sneak, so the ring waits for the second.
+			fill = last.taps() < 2 ? 0 : (float) last.taps() / TAPS;
 			colour = WHITE;
 		}
 		if (fill <= 0) return;
