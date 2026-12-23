@@ -2,6 +2,7 @@ package io.github.chester853.warpcompass;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
@@ -9,6 +10,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -31,5 +33,13 @@ public class WarpCompassMod implements ModInitializer {
 	public void onInitialize() {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
 				.register(output -> output.insertAfter(Items.RECOVERY_COMPASS, WARP_COMPASS));
+
+		// A hit from a mob or player stops the charge, so the compass can't be used to escape a fight.
+		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
+			if (entity instanceof ServerPlayer player && player.isUsingItem() && player.getUseItem().is(WARP_COMPASS)
+					&& Warp.cancels(source.getEntity() != null, damageTaken, blocked)) {
+				player.stopUsingItem();
+			}
+		});
 	}
 }
