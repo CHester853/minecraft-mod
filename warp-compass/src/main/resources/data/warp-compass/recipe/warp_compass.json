@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"pattern": ["III", "IEI", "IKI"],
+	"key": {
+		"I": "minecraft:iron_ingot",
+		"E": "minecraft:ender_pearl",
+		"K": "minecraft:compass"
+	},
+	"result": { "id": "warp-compass:warp_compass" }
+}

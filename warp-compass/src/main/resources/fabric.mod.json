@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "warp-compass",
+	"version": "${version}",
+	"name": "Warp Compass",
+	"description": "Mark a spot, then hold the Warp Compass for 5 seconds to warp back to it.",
+	"authors": ["CHester853"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["io.github.chester853.warpcompass.WarpCompassMod"],
+		"client": ["io.github.chester853.warpcompass.client.WarpCompassClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
