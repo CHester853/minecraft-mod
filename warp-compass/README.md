@@ -31,7 +31,7 @@ Each compass remembers its own spot, so two compasses can lead to two places.
 | A hit fully blocked by your shield | The charge keeps going | — |
 | The compass isn't marked | `No spot marked` | No |
 | The spot is in another dimension | `Spot is in another dimension` | No |
-| The spot has no solid floor, or isn't 2 clear blocks tall (blocks, water, lava or fire in the way) | `Spot is blocked` | No |
+| The spot has nothing to stand on, or no clear space for you above it (blocks, water, lava or fire in the way) | `Spot is blocked` | No |
 
 There's no range limit.
 
@@ -49,9 +49,9 @@ If you open a world without this mod, any Warp Compasses in it disappear.
 
 ## How it works
 
-1. Sneak + use stores the spot on the stack as a data component (`warp-compass:spot`, a block position plus dimension), and turns on the enchant glint.
+1. Sneak + use stores the block you stand on (`getOnPos`, so slabs and paths count) on the stack as a data component (`warp-compass:spot`, a block position plus dimension), and turns on the enchant glint.
 2. Plain use starts a 100-tick use, like drawing a bow. Each tick on the server, `onUseTick` plays the chime and sends the particles as world events, so nearby players see and hear them.
-3. When the 100 ticks finish, the server checks the dimension and the landing spot, teleports the player, resets fall distance and motion, plays the arrival sound, then uses 1 durability.
+3. When the 100 ticks finish, the server checks the dimension and the landing spot, teleports the player onto the top of the floor block (a slab lands you half a block lower), resets fall distance and motion, plays the arrival sound, then uses 1 durability.
 4. `ServerLivingEntityEvents.AFTER_DAMAGE` stops the use when the damage has an attacker, wasn't blocked, and did more than 0 damage. The client's own charge stops with it.
 5. The client draws the crosshair ring from the player's use ticks.
 

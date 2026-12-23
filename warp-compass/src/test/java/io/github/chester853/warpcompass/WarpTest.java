@@ -48,6 +48,21 @@ class WarpTest {
 	}
 
 	@Test
+	void landsOnTopOfShortFloors() {
+		assertEquals(65.0, Warp.arrivalY(64, 1.0), 1e-9);
+		assertEquals(64.5, Warp.arrivalY(64, 0.5), 1e-9); // bottom slab
+		assertEquals(64.9375, Warp.arrivalY(64, 0.9375), 1e-9); // dirt path
+	}
+
+	@Test
+	void tallFloorsNeedAThirdClearBlock() {
+		assertEquals(2, Warp.headroomBlocks(1.0));
+		assertEquals(2, Warp.headroomBlocks(0.5));
+		assertEquals(2, Warp.headroomBlocks(0.9375));
+		assertEquals(3, Warp.headroomBlocks(1.5)); // fence or wall
+	}
+
+	@Test
 	void ringShrinksToFeet() {
 		assertEquals(3.5, Warp.ringRadius(0), 1e-9);
 		assertEquals(1.75, Warp.ringRadius(50), 1e-9);

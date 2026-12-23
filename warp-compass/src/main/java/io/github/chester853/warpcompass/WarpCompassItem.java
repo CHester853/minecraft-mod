@@ -25,6 +25,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class WarpCompassItem extends Item {
 	private static final DustParticleOptions TEAL = new DustParticleOptions(0x86E8D3, 1.0f);
@@ -53,7 +54,7 @@ public class WarpCompassItem extends Item {
 	}
 
 	private static void mark(Level level, Player player, ItemStack stack) {
-		stack.set(WarpCompassMod.SPOT, GlobalPos.of(level.dimension(), player.blockPosition().below()));
+		stack.set(WarpCompassMod.SPOT, GlobalPos.of(level.dimension(), player.getOnPos()));
 		stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
 		player.sendOverlayMessage(Component.literal("Warp spot marked"));
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.LODESTONE_COMPASS_LOCK, SoundSource.PLAYERS, 1f, 1f);
@@ -98,12 +99,13 @@ public class WarpCompassItem extends Item {
 		GlobalPos spot = stack.get(WarpCompassMod.SPOT);
 		if (spot == null || !spot.dimension().equals(level.dimension())) return stack;
 		BlockPos floor = spot.pos();
-		if (!safe(server, floor)) {
+		VoxelShape floorShape = server.getBlockState(floor).getCollisionShape(server, floor);
+		if (floorShape.isEmpty() || !clearAbove(server, floor, floorShape.max(Direction.Axis.Y))) {
 			if (entity instanceof Player player) player.sendOverlayMessage(Component.literal("Spot is blocked"));
 			return stack;
 		}
 		server.sendParticles(TEAL, entity.getX(), entity.getY() + 1, entity.getZ(), 40, 0.4, 0.8, 0.4, 0.1);
-		double tx = floor.getX() + 0.5, ty = floor.getY() + 1, tz = floor.getZ() + 0.5;
+		double tx = floor.getX() + 0.5, ty = Warp.arrivalY(floor.getY(), floorShape.max(Direction.Axis.Y)), tz = floor.getZ() + 0.5;
 		entity.teleportTo(server, tx, ty, tz, Set.of(), entity.getYRot(), entity.getXRot(), true);
 		entity.resetFallDistance();
 		entity.setDeltaMovement(Vec3.ZERO);
@@ -113,11 +115,13 @@ public class WarpCompassItem extends Item {
 		return stack;
 	}
 
-	/** Solid floor, two clear non-hazard blocks above it, inside the world. */
-	private static boolean safe(ServerLevel level, BlockPos floor) {
-		BlockPos feet = floor.above(), head = feet.above();
-		if (level.isOutsideBuildHeight(feet) || level.isOutsideBuildHeight(head)) return false;
-		return level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP) && clear(level, feet) && clear(level, head);
+	/** Every block the player would overlap above the floor is clear and inside the world. */
+	private static boolean clearAbove(ServerLevel level, BlockPos floor, double floorTop) {
+		for (int k = 1; k <= Warp.headroomBlocks(floorTop); k++) {
+			BlockPos pos = floor.above(k);
+			if (level.isOutsideBuildHeight(pos) || !clear(level, pos)) return false;
+		}
+		return true;
 	}
 
 	private static boolean clear(ServerLevel level, BlockPos pos) {

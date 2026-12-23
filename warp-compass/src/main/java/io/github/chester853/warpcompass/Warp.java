@@ -28,6 +28,16 @@ public final class Warp {
 		return 0.9f + 0.2f * (ticksUsed / 20);
 	}
 
+	/** Stand on the floor's real top, so slabs and paths don't drop you or bury your feet. */
+	public static double arrivalY(int floorY, double floorTop) {
+		return floorY + floorTop;
+	}
+
+	/** Blocks above the floor that a 1.8-tall player overlaps when standing on a floor this tall. */
+	public static int headroomBlocks(double floorTop) {
+		return (int) Math.ceil(floorTop + 1.8) - 1;
+	}
+
 	public static double ringRadius(int ticksUsed) {
 		return Math.max(0, 3.5 * (1 - ticksUsed / 100.0));
 	}
