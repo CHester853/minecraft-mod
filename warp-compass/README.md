@@ -10,7 +10,7 @@ I E I
 I K I
 ```
 
-I = iron ingot, E = ender pearl, K = compass. You'll find it in the Tools & Utilities creative tab, after the recovery compass.
+I = iron ingot, E = ender pearl, K = compass. The recipe shows up in your recipe book once you pick up an ender pearl. You'll find it in the Tools & Utilities creative tab, after the recovery compass.
 
 ## How to use it
 
