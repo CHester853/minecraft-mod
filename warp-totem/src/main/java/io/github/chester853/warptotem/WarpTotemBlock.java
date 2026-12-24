@@ -33,7 +33,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Two blocks tall: a pedestal (lower) and the pearl above it (upper). */
 public class WarpTotemBlock extends Block implements EntityBlock {
 	public static final EnumProperty<DoubleBlockHalf> HALF = EnumProperty.create("half", DoubleBlockHalf.class);
-	private static final VoxelShape PEARL = Block.box(4, 0, 4, 12, 8, 12);
+	private static final VoxelShape PEARL = Block.box(4, 6, 4, 12, 18, 12);
 
 	public WarpTotemBlock(Properties properties) {
 		super(properties);

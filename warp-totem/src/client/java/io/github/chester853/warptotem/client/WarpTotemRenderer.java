@@ -43,6 +43,12 @@ public class WarpTotemRenderer implements BlockEntityRenderer<WarpTotemBlockEnti
 		state.ticks = (be.getLevel() == null ? 0 : be.getLevel().getGameTime()) + partialTick;
 	}
 
+	/** The pearl floats 1.4-2.1 blocks up, outside the lower block's own bounds. */
+	@Override
+	public boolean shouldRenderOffScreen() {
+		return true;
+	}
+
 	@Override
 	public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
 		float bob = 0.1f * (float) Math.sin(state.ticks * (2 * Math.PI / 60)); // ~3 s period
