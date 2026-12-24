@@ -52,6 +52,9 @@ public class WarpTotemMod implements ModInitializer {
 
 		PayloadTypeRegistry.clientboundPlay().register(OpenNamePayload.TYPE, OpenNamePayload.STREAM_CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(NamePayload.TYPE, NamePayload.STREAM_CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(OpenMenuPayload.TYPE, OpenMenuPayload.STREAM_CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(WarpPayload.TYPE, WarpPayload.STREAM_CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(WarpPayload.TYPE, (payload, context) -> Warper.warp(context.player(), payload.source(), payload.target()));
 		// Fabric runs play-payload handlers on the server thread.
 		ServerPlayNetworking.registerGlobalReceiver(NamePayload.TYPE, (payload, context) -> rename(context.player(), payload));
 	}

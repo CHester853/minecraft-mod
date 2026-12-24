@@ -111,11 +111,13 @@ public class WarpTotemBlock extends Block implements EntityBlock {
 		return state.getValue(HALF) == DoubleBlockHalf.LOWER ? Shapes.block() : Shapes.empty();
 	}
 
-	/** Sneak + use renames; plain use is the warp menu (a later task). */
+	/** Sneak + use renames; plain use opens the warp menu. */
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-		if (!player.isShiftKeyDown()) return InteractionResult.PASS;
-		if (player instanceof ServerPlayer serverPlayer) WarpTotemMod.openNameScreen(serverPlayer, serverPlayer.level(), lowerPos(state, pos));
+		if (player instanceof ServerPlayer serverPlayer) {
+			if (player.isShiftKeyDown()) WarpTotemMod.openNameScreen(serverPlayer, serverPlayer.level(), lowerPos(state, pos));
+			else Warper.openMenu(serverPlayer, lowerPos(state, pos));
+		}
 		return InteractionResult.SUCCESS;
 	}
 
