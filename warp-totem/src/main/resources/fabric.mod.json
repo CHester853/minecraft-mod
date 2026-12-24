@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "warp-totem",
+	"version": "${version}",
+	"name": "Warp Totem",
+	"description": "Place named totems and warp between them for a little hunger.",
+	"authors": ["CHester853"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["io.github.chester853.warptotem.WarpTotemMod"],
+		"client": ["io.github.chester853.warptotem.client.WarpTotemClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

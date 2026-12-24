@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [{ "type": "minecraft:item", "name": "warp-totem:warp_totem" }],
+			"conditions": [
+				{
+					"condition": "minecraft:block_state_property",
+					"block": "warp-totem:warp_totem",
+					"properties": { "half": "lower" }
+				},
+				{ "condition": "minecraft:survives_explosion" }
+			]
+		}
+	],
+	"random_sequence": "warp-totem:blocks/warp_totem"
+}

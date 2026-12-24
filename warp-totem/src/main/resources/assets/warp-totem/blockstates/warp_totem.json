@@ -1,0 +1,6 @@
+{
+	"variants": {
+		"half=lower": { "model": "warp-totem:block/warp_totem_lower" },
+		"half=upper": { "model": "warp-totem:block/warp_totem_upper" }
+	}
+}

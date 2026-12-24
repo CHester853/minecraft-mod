@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": ["CEC", "GOG", "OOO"],
+	"key": {
+		"C": "minecraft:compass",
+		"E": "minecraft:ender_pearl",
+		"G": "minecraft:gold_ingot",
+		"O": "minecraft:obsidian"
+	},
+	"result": { "id": "warp-totem:warp_totem" }
+}
