@@ -14,6 +14,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
@@ -28,7 +29,7 @@ public class WarpTotemMod implements ModInitializer {
 			new WarpTotemBlock(BlockBehaviour.Properties.of()
 					.setId(ResourceKey.create(Registries.BLOCK, ID))
 					.destroyTime(5.0f).explosionResistance(1200.0f)
-					.requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.IMMOVEABLE)));
+					.sound(BlockSoundSets.STONE).requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.IMMOVEABLE)));
 
 	public static final Item WARP_TOTEM_ITEM = Registry.register(BuiltInRegistries.ITEM, ID,
 			new BlockItem(WARP_TOTEM, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ID)).useBlockDescriptionPrefix()));

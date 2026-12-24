@@ -4,8 +4,6 @@ import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -68,20 +66,23 @@ public class WarpTotemBlock extends Block implements EntityBlock {
 		return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
 	}
 
-	/** Remove the partner without drops, so the half being broken is the only one that can drop. */
+	/**
+	 * Vanilla door flow. Breaking either half makes the other self-destroy through updateShape (which drops only the lower
+	 * half's loot), so exactly one item drops. When nothing should drop (creative, or no correct tool), remove the lower
+	 * half first with drops suppressed.
+	 */
 	@Override
 	public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-		if (!level.isClientSide()) {
-			BlockPos other = state.getValue(HALF) == DoubleBlockHalf.LOWER ? pos.above() : pos.below();
-			if (level.getBlockState(other).is(this)) level.setBlock(other, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
+		if (!level.isClientSide() && (player.preventsBlockDrops() || !player.hasCorrectToolForDrops(state))
+				&& state.getValue(HALF) == DoubleBlockHalf.UPPER) {
+			BlockPos below = pos.below();
+			BlockState lower = level.getBlockState(below);
+			if (lower.is(this) && lower.getValue(HALF) == DoubleBlockHalf.LOWER) {
+				level.setBlock(below, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
+				level.levelEvent(player, 2001, below, Block.getId(lower));
+			}
 		}
 		return super.playerWillDestroy(level, pos, state, player);
-	}
-
-	/** The upper half has no loot of its own: drop as the lower half so either half yields one item. */
-	@Override
-	public void playerDestroy(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack tool) {
-		super.playerDestroy(level, player, pos, defaultBlockState(), blockEntity, tool);
 	}
 
 	@Override
