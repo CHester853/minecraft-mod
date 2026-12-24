@@ -33,9 +33,9 @@ public class MapDistanceClient implements ClientModInitializer {
 	private static void drawLine(GuiGraphicsExtractor graphics) {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
-		if (player == null || mc.gameMode == null || last.label().isEmpty()) return;
-		// Hide at once when the map leaves the hand, without waiting for the server's next payload.
-		if (!player.getMainHandItem().has(DataComponents.MAP_ID) && !player.getOffhandItem().has(DataComponents.MAP_ID)) return;
+		if (player == null || mc.gameMode == null) return;
+		// Hide at once when that map leaves the hands, without waiting for the server's next payload.
+		if (!last.heldIn(player.getMainHandItem().get(DataComponents.MAP_ID), player.getOffhandItem().get(DataComponents.MAP_ID))) return;
 		Font font = mc.font;
 		String text = new Target(last.label(), last.x(), last.z()).text(player.getX(), player.getZ());
 		// Vanilla draws the held-item name at guiHeight - 59 (14 lower when the player can't be hurt); sit one line above it.

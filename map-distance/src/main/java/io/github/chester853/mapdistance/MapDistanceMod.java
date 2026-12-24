@@ -32,7 +32,6 @@ public class MapDistanceMod implements ModInitializer {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				TargetPayload now = held(player, InteractionHand.MAIN_HAND)
 						.or(() -> held(player, InteractionHand.OFF_HAND))
-						.map(t -> new TargetPayload(t.label(), t.x(), t.z()))
 						.orElse(TargetPayload.NONE);
 				if (!now.equals(lastSent.get(player.getUUID())) && ServerPlayNetworking.canSend(player, TargetPayload.TYPE)) {
 					ServerPlayNetworking.send(player, now);
@@ -43,12 +42,13 @@ public class MapDistanceMod implements ModInitializer {
 	}
 
 	/** The treasure or camp target of the map in this hand, if it belongs to the player's current dimension. */
-	private static Optional<Target> held(ServerPlayer player, InteractionHand hand) {
+	private static Optional<TargetPayload> held(ServerPlayer player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		if (!stack.has(DataComponents.MAP_ID)) return Optional.empty();
 		MapItemSavedData data = MapItem.getSavedData(stack, player.level());
 		if (data == null || data.dimension != player.level().dimension()) return Optional.empty();
+		int id = stack.get(DataComponents.MAP_ID).id();
 		return Target.pick(stack.getOrDefault(DataComponents.MAP_DECORATIONS, MapDecorations.EMPTY).decorations().values(),
-				player.getX(), player.getZ());
+				player.getX(), player.getZ()).map(t -> new TargetPayload(id, t.label(), t.x(), t.z()));
 	}
 }

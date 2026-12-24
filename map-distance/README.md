@@ -33,7 +33,7 @@ Single-player, and multiplayer servers that have the mod installed. On a server 
 1. The game's map data on your side has no real world position. Your game treats every map as centered on 0, 0. So the server does the lookup.
 2. Each tick the server checks the map in each player's hands. It reads the marker's world x and z from the map's `MAP_DECORATIONS` and checks the map's dimension.
 3. When the answer changes, it sends a `TargetPayload` to the player.
-4. The client draws the distance from your own position every frame. The line sits one line above the held-item name that vanilla shows when you switch items. It hides as soon as no map is in your hand.
+4. The client draws the distance from your own position every frame. The line sits one line above the held-item name that vanilla shows when you switch items. The payload carries the map id, so the line hides as soon as that map leaves your hands.
 
 ## Code map
 
@@ -41,7 +41,7 @@ Single-player, and multiplayer servers that have the mod installed. On a server 
 |------|------|
 | `Target` | Picks the treasure or camp marker, computes the distance and builds the text. Pure. |
 | `MapDistanceMod` | Server: reads the held map and sends payloads on change. |
-| `TargetPayload` | Server-to-client target. An empty label means none. |
+| `TargetPayload` | Server-to-client map id and target. An empty label means none. |
 | `client/MapDistanceClient` | HUD line. |
 
 ## Build and test
