@@ -27,7 +27,8 @@ public final class Route {
 	/** Trimmed and cut to MAX_NAME characters; empty when blank. */
 	public static String cleanName(String raw) {
 		String trimmed = raw.trim();
-		return trimmed.length() > MAX_NAME ? trimmed.substring(0, MAX_NAME) : trimmed;
+		// Trim again: the cut can land right after a space.
+		return trimmed.length() > MAX_NAME ? trimmed.substring(0, MAX_NAME).trim() : trimmed;
 	}
 
 	public static boolean nameTaken(String name, Collection<String> existing) {

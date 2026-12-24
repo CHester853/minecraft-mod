@@ -1,14 +1,21 @@
 package io.github.chester853.warptotem;
 
+import java.util.ArrayList;
 import java.util.Set;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -18,6 +25,7 @@ import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.Vec3;
 
 public class WarpTotemMod implements ModInitializer {
 	public static final String MOD_ID = "warp-totem";
@@ -41,5 +49,29 @@ public class WarpTotemMod implements ModInitializer {
 	public void onInitialize() {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
 				.register(output -> output.insertAfter(Items.LODESTONE, WARP_TOTEM_ITEM));
+
+		PayloadTypeRegistry.clientboundPlay().register(OpenNamePayload.TYPE, OpenNamePayload.STREAM_CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(NamePayload.TYPE, NamePayload.STREAM_CODEC);
+		// Fabric runs play-payload handlers on the server thread.
+		ServerPlayNetworking.registerGlobalReceiver(NamePayload.TYPE, (payload, context) -> rename(context.player(), payload));
+	}
+
+	/** Opens the name screen on {@code player}'s client for the totem at {@code lower}, if it is registered. */
+	static void openNameScreen(ServerPlayer player, ServerLevel level, BlockPos lower) {
+		TotemNetwork network = TotemNetwork.get(level);
+		TotemNetwork.Totem totem = network.all().get(lower);
+		if (totem == null || !ServerPlayNetworking.canSend(player, OpenNamePayload.TYPE)) return;
+		ServerPlayNetworking.send(player, new OpenNamePayload(lower, totem.name(), new ArrayList<>(network.namesExcept(lower))));
+	}
+
+	private static void rename(ServerPlayer player, NamePayload payload) {
+		ServerLevel level = player.level();
+		BlockPos lower = payload.lower();
+		TotemNetwork network = TotemNetwork.get(level);
+		if (!network.contains(lower) || player.getEyePosition().distanceToSqr(Vec3.atCenterOf(lower)) > Route.USE_RANGE * Route.USE_RANGE) return;
+		String name = payload.name() == null ? "" : Route.cleanName(payload.name());
+		if (name.isEmpty() || network.put(lower, name)) return;
+		player.sendOverlayMessage(Component.literal("Name already used"));
+		openNameScreen(player, level, lower);
 	}
 }

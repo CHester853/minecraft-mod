@@ -5,6 +5,9 @@ import org.jspecify.annotations.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -59,6 +62,7 @@ public class WarpTotemBlock extends Block implements EntityBlock {
 		if (level instanceof ServerLevel server) {
 			TotemNetwork network = TotemNetwork.get(server);
 			network.put(pos, Route.defaultName(network.namesExcept(pos)));
+			if (placer instanceof ServerPlayer player) WarpTotemMod.openNameScreen(player, server, pos);
 		}
 	}
 
@@ -105,6 +109,14 @@ public class WarpTotemBlock extends Block implements EntityBlock {
 	@Override
 	protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 		return state.getValue(HALF) == DoubleBlockHalf.LOWER ? Shapes.block() : Shapes.empty();
+	}
+
+	/** Sneak + use renames; plain use is the warp menu (a later task). */
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		if (!player.isShiftKeyDown()) return InteractionResult.PASS;
+		if (player instanceof ServerPlayer serverPlayer) WarpTotemMod.openNameScreen(serverPlayer, serverPlayer.level(), lowerPos(state, pos));
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

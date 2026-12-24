@@ -56,6 +56,13 @@ class RouteTest {
 	}
 
 	@Test
+	void cutNeverLeavesTrailingSpace() {
+		String cleaned = Route.cleanName("x".repeat(31) + " " + "abc");
+		assertEquals(31, cleaned.length());
+		assertFalse(cleaned.endsWith(" "));
+	}
+
+	@Test
 	void nameClashIgnoresCase() {
 		assertTrue(Route.nameTaken("home", List.of("Home")));
 		assertFalse(Route.nameTaken("Mine", List.of("Home")));
