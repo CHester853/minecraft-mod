@@ -4,6 +4,7 @@ import org.jspecify.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -119,6 +120,17 @@ public class WarpTotemBlock extends Block implements EntityBlock {
 			else Warper.openMenu(serverPlayer, lowerPos(state, pos));
 		}
 		return InteractionResult.SUCCESS;
+	}
+
+	/** Client-side ender sparkles drifting off the floating pearl. */
+	@Override
+	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+		if (state.getValue(HALF) != DoubleBlockHalf.LOWER) return;
+		for (int i = 0; i < 1 + random.nextInt(2); i++) {
+			level.addParticle(ParticleTypes.PORTAL, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.6, pos.getY() + 1.5 + random.nextDouble() * 0.6,
+					pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.6, (random.nextDouble() - 0.5) * 0.5, (random.nextDouble() - 0.5) * 0.5,
+					(random.nextDouble() - 0.5) * 0.5);
+		}
 	}
 
 	@Override

@@ -1,1 +1,100 @@
-{ "parent": "minecraft:block/cube_all", "textures": { "all": "minecraft:block/obsidian" } }
+{
+	"textures": {
+		"particle": "warp-totem:block/warp_totem_obsidian",
+		"gold": "warp-totem:block/warp_totem_gold",
+		"obsidian": "warp-totem:block/warp_totem_obsidian",
+		"pearl": "warp-totem:block/warp_totem_pearl"
+	},
+	"elements": [
+		{
+			"from": [1, 0, 1],
+			"to": [15, 2, 15],
+			"faces": {
+				"north": {
+					"uv": [1, 0, 15, 2],
+					"texture": "#gold"
+				},
+				"south": {
+					"uv": [1, 0, 15, 2],
+					"texture": "#gold"
+				},
+				"east": {
+					"uv": [1, 0, 15, 2],
+					"texture": "#gold"
+				},
+				"west": {
+					"uv": [1, 0, 15, 2],
+					"texture": "#gold"
+				},
+				"up": {
+					"uv": [1, 1, 15, 15],
+					"texture": "#gold"
+				},
+				"down": {
+					"uv": [1, 1, 15, 15],
+					"texture": "#gold"
+				}
+			}
+		},
+		{
+			"from": [2, 2, 2],
+			"to": [14, 18, 14],
+			"faces": {
+				"north": {
+					"uv": [2, 0, 14, 16],
+					"texture": "#obsidian"
+				},
+				"south": {
+					"uv": [2, 0, 14, 16],
+					"texture": "#obsidian"
+				},
+				"east": {
+					"uv": [2, 0, 14, 16],
+					"texture": "#obsidian"
+				},
+				"west": {
+					"uv": [2, 0, 14, 16],
+					"texture": "#obsidian"
+				},
+				"up": {
+					"uv": [2, 2, 14, 14],
+					"texture": "#obsidian"
+				},
+				"down": {
+					"uv": [2, 2, 14, 14],
+					"texture": "#obsidian"
+				}
+			}
+		},
+		{
+			"from": [1, 18, 1],
+			"to": [15, 20, 15],
+			"faces": {
+				"north": {
+					"uv": [1, 0, 15, 2],
+					"texture": "#gold"
+				},
+				"south": {
+					"uv": [1, 0, 15, 2],
+					"texture": "#gold"
+				},
+				"east": {
+					"uv": [1, 0, 15, 2],
+					"texture": "#gold"
+				},
+				"west": {
+					"uv": [1, 0, 15, 2],
+					"texture": "#gold"
+				},
+				"up": {
+					"uv": [1, 1, 15, 15],
+					"texture": "#gold"
+				},
+				"down": {
+					"uv": [1, 1, 15, 15],
+					"texture": "#gold"
+				}
+			}
+		}
+	]
+}
