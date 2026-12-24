@@ -44,6 +44,41 @@ class RouteTest {
 	}
 
 	@Test
+	void rideExtras() {
+		assertEquals(0, Route.rideExtra(Route.RideKind.NONE));
+		assertEquals(1, Route.rideExtra(Route.RideKind.VEHICLE));
+		assertEquals(2, Route.rideExtra(Route.RideKind.ANIMAL));
+	}
+
+	@Test
+	void horseAndTwoSheepAtFiveThousand() {
+		assertEquals(9, Route.partyDrumsticks(5000, Route.RideKind.ANIMAL, 2));
+	}
+
+	@Test
+	void boatOnly() {
+		assertEquals(2, Route.partyDrumsticks(100, Route.RideKind.VEHICLE, 0));
+	}
+
+	@Test
+	void noRideNoLeadsMatchesDistanceCost() {
+		assertEquals(3, Route.partyDrumsticks(2550, Route.RideKind.NONE, 0));
+	}
+
+	@Test
+	void extrasStackAboveCap() {
+		assertEquals(11, Route.partyDrumsticks(9000, Route.RideKind.ANIMAL, 4));
+		assertEquals(22, Route.partyFoodCost(9000, Route.RideKind.ANIMAL, 4));
+		assertFalse(Route.canAfford(false, 20, Route.partyFoodCost(9000, Route.RideKind.ANIMAL, 4)));
+	}
+
+	@Test
+	void rideIsNotAlsoALead() {
+		// Documents the contract: the caller must leave the ride out of leashedCount.
+		assertEquals(3, Route.partyDrumsticks(1000, Route.RideKind.ANIMAL, 0));
+	}
+
+	@Test
 	void creativeIsFree() {
 		assertTrue(Route.canAfford(true, 0, 10));
 	}

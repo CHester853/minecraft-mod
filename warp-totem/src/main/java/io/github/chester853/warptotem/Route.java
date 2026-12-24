@@ -24,6 +24,25 @@ public final class Route {
 		return freeWarp || foodLevel >= foodCost;
 	}
 
+	public enum RideKind { NONE, VEHICLE, ANIMAL }
+
+	public static int rideExtra(RideKind kind) {
+		return switch (kind) {
+			case NONE -> 0;
+			case VEHICLE -> 1;
+			case ANIMAL -> 2;
+		};
+	}
+
+	/** Drumsticks above the cap: ride extra plus one per leashed animal (caller excludes the ride from leashedCount). */
+	public static int partyDrumsticks(double distance, RideKind ride, int leashedCount) {
+		return drumsticks(distance) + rideExtra(ride) + leashedCount;
+	}
+
+	public static int partyFoodCost(double distance, RideKind ride, int leashedCount) {
+		return partyDrumsticks(distance, ride, leashedCount) * 2;
+	}
+
 	/** Trimmed and cut to MAX_NAME characters; empty when blank. */
 	public static String cleanName(String raw) {
 		String trimmed = raw.trim();
