@@ -85,7 +85,7 @@ public final class Warper {
 		List<Entity> leashed = Leashable.leashableLeashedTo(player).stream().map(Entity.class::cast)
 				.filter(e -> e.getRootVehicle() != root).toList();
 		// A leashed horse or boat moves its riders too, so another player on one refuses the warp like one on the ride.
-		boolean otherPlayerAboard = false;
+		boolean otherPlayerAboard = ride instanceof Player;
 		List<Entity> stacks = new ArrayList<>(leashed);
 		if (ride != null) stacks.add(ride);
 		for (Entity stack : stacks) {
@@ -217,7 +217,10 @@ public final class Warper {
 			return;
 		}
 		if (target.equals(source) || !network.contains(target)) return;
-		level.getChunkAt(target); // loads the chunk on purpose: the click is the player's request to go there
+		// Loads the whole landing area on purpose (the click is the player's request to go there): collision checks treat unloaded chunks as empty.
+		for (int cx = (target.getX() - AREA_RADIUS) >> 4; cx <= (target.getX() + AREA_RADIUS) >> 4; cx++) {
+			for (int cz = (target.getZ() - AREA_RADIUS) >> 4; cz <= (target.getZ() + AREA_RADIUS) >> 4; cz++) level.getChunk(cx, cz);
+		}
 		if (!isLowerTotem(level, target)) {
 			network.remove(target);
 			player.sendOverlayMessage(Component.literal("That totem is gone"));

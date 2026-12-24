@@ -61,6 +61,7 @@ For example, 5,000 blocks on a horse with 2 sheep on leads costs 5 + 2 + 2 = 9 d
 - **Your ride:** if you're riding when you click, the ride warps with you and you arrive still riding it. The ride is the bottom of the stack you're in, and everything stacked on it comes along. A boat's other passenger, such as a villager, travels free.
 - **Your leashed animals:** every animal on a lead held by you warps too, and arrives still on the lead. Animals leashed to a fence, or just following you, stay.
 - **A ride you're also leading** counts once, as the ride.
+- **Leashed animals on a leashed boat or mount:** an animal leashed to you that sits in a leashed boat (or on a leashed mount) is charged as a leashed animal and arrives beside the boat, not in it.
 - **Room:** the ride lands on the first side of the totem where it and everyone on it fit. Each leashed animal needs its own clear spot within 3 blocks of the totem, from 1 block below to 1 block above its base. If anyone has no room, the warp doesn't happen.
 - **Other players:** if another player is riding in your stack, or on an animal or boat you're leading, the warp is refused. Riding together is future work.
 
