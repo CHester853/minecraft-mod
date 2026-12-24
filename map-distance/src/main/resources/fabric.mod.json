@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "map-distance",
+	"version": "${version}",
+	"name": "Map Distance",
+	"description": "Shows how many blocks away a treasure or camp map's marker is while you hold it.",
+	"authors": ["CHester853"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["io.github.chester853.mapdistance.MapDistanceMod"],
+		"client": ["io.github.chester853.mapdistance.client.MapDistanceClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

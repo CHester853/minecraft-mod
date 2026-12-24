@@ -10,6 +10,8 @@ Quality-of-life Fabric mods for Minecraft 26.4. One folder per mod.
 | [`auto-replant/`](auto-replant/README.md) | Harvesting a grown crop replants it for you, and young crops are protected from accidental breaking. |
 | [`death-waypoint/`](death-waypoint/README.md) | After you die, a line under the crosshair shows how far away your dropped items are, which way to go, and how long before they despawn. A red beam marks the spot. |
 | [`warp-compass/`](warp-compass/README.md) | Craft a Warp Compass, mark a spot, then hold it for 5 seconds to warp back. A hit from a mob cancels it. |
+| [`warp-totem/`](warp-totem/README.md) | Place named Warp Totems and warp between them from a menu, for 1–5 drumsticks of hunger by distance. Same dimension only. |
+| [`map-distance/`](map-distance/README.md) | While you hold a buried treasure or abandoned camp map, a line above the hotbar shows how many blocks away the marker is. |
 
 ## Build
 
@@ -31,7 +33,7 @@ Fabric only needs to be set up once. After that, adding a mod means copying its 
 3. **Download [Fabric API](https://modrinth.com/mod/fabric-api)** for 26.4. Mods in this repo need it.
 4. **Copy the jars into the `mods/` folder** (create it if it doesn't exist):
    - `fabric-api-<version>.jar`
-   - the mods you want, from [Build](#build): `inventory-sort/build/libs/inventory-sort-1.1.0.jar`, `auto-refill/build/libs/auto-refill-1.0.2.jar`, `tree-felling/build/libs/tree-felling-1.1.1.jar`, `auto-replant/build/libs/auto-replant-1.0.0.jar`, `death-waypoint/build/libs/death-waypoint-1.0.0.jar`, `warp-compass/build/libs/warp-compass-1.0.0.jar`
+   - the mods you want, from [Build](#build): `inventory-sort/build/libs/inventory-sort-1.1.0.jar`, `auto-refill/build/libs/auto-refill-1.0.2.jar`, `tree-felling/build/libs/tree-felling-1.1.1.jar`, `auto-replant/build/libs/auto-replant-1.0.0.jar`, `death-waypoint/build/libs/death-waypoint-1.0.0.jar`, `warp-compass/build/libs/warp-compass-1.0.0.jar`, `warp-totem/build/libs/warp-totem-1.0.0.jar`, `map-distance/build/libs/map-distance-1.0.0.jar`
 5. **Play.** In the Minecraft Launcher, pick the `fabric-loader-26.4` profile, click **Play**, and open your world.
 
 | OS | Minecraft folder (`mods/` and `saves/` live here) |
