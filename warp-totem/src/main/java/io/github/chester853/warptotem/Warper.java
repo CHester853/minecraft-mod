@@ -150,10 +150,11 @@ public final class Warper {
 			player.sendOverlayMessage(Component.literal("Too hungry"));
 			return;
 		}
-		level.sendParticles(TEAL, player.getX(), player.getY() + 1, player.getZ(), 40, 0.4, 0.8, 0.4, 0.1);
-		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_TELEPORT, SoundSource.PLAYERS, 1f, 1f);
+		double fromX = player.getX(), fromY = player.getY(), fromZ = player.getZ();
 		double x = landing.feet().getX() + 0.5, z = landing.feet().getZ() + 0.5;
-		player.teleportTo(level, x, landing.y(), z, Set.of(), Route.yawFacingAway(landing.side()), 0f, true);
+		if (!player.teleportTo(level, x, landing.y(), z, Set.of(), Route.yawFacingAway(landing.side()), 0f, true)) return;
+		level.sendParticles(TEAL, fromX, fromY + 1, fromZ, 40, 0.4, 0.8, 0.4, 0.1);
+		level.playSound(null, fromX, fromY, fromZ, SoundEvents.PLAYER_TELEPORT, SoundSource.PLAYERS, 1f, 1f);
 		player.resetFallDistance();
 		player.setDeltaMovement(Vec3.ZERO);
 		level.playSound(null, x, landing.y(), z, SoundEvents.RESPAWN_ANCHOR_SET_SPAWN, SoundSource.PLAYERS, 1f, 1f);

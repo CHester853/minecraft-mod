@@ -73,7 +73,7 @@ This mod adds a block, so it has to be installed on **both** the server and the 
 
 If you open a world without this mod, Warp Totems in it disappear.
 
-The list of totems and their names is saved in the world, in `data/warp-totem/network.dat` (one per dimension).
+The list of totems and their names is saved in the world. Each dimension keeps its own `data/warp-totem/network.dat` inside that dimension's save folder (for the overworld, the world's `data/` folder).
 
 ## Code map
 
