@@ -1,0 +1,84 @@
+package io.github.chester853.warptotem;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+class RouteTest {
+	@Test
+	void costRoundsToNearestThousand() {
+		assertEquals(2, Route.drumsticks(2400));
+		assertEquals(3, Route.drumsticks(2550));
+		assertEquals(3, Route.drumsticks(2500));
+		assertEquals(1, Route.drumsticks(1499));
+	}
+
+	@Test
+	void costIsAtLeastOne() {
+		assertEquals(1, Route.drumsticks(0));
+		assertEquals(1, Route.drumsticks(100));
+	}
+
+	@Test
+	void costCapsAtFive() {
+		assertEquals(5, Route.drumsticks(4500));
+		assertEquals(5, Route.drumsticks(9000));
+	}
+
+	@Test
+	void foodCostIsDoubleDrumsticks() {
+		assertEquals(6, Route.foodCost(2550));
+	}
+
+	@Test
+	void exactFoodIsEnough() {
+		assertTrue(Route.canAfford(false, 6, 6));
+	}
+
+	@Test
+	void oneShortIsTooHungry() {
+		assertFalse(Route.canAfford(false, 5, 6));
+	}
+
+	@Test
+	void creativeIsFree() {
+		assertTrue(Route.canAfford(true, 0, 10));
+	}
+
+	@Test
+	void namesAreTrimmedAndCapped() {
+		assertEquals("Home", Route.cleanName("  Home  "));
+		assertEquals("", Route.cleanName("   "));
+		assertEquals(32, Route.cleanName("x".repeat(40)).length());
+	}
+
+	@Test
+	void nameClashIgnoresCase() {
+		assertTrue(Route.nameTaken("home", List.of("Home")));
+		assertFalse(Route.nameTaken("Mine", List.of("Home")));
+	}
+
+	@Test
+	void defaultNameSkipsTaken() {
+		assertEquals("Warp Totem", Route.defaultName(List.of()));
+		assertEquals("Warp Totem 2", Route.defaultName(List.of("warp totem")));
+		assertEquals("Warp Totem 3", Route.defaultName(List.of("Warp Totem", "Warp Totem 2")));
+	}
+
+	@Test
+	void firstSafeSideInOrder() {
+		assertEquals(1, Route.firstSafeSide(new boolean[] {false, true, true, false}));
+		assertEquals(-1, Route.firstSafeSide(new boolean[] {false, false, false, false}));
+	}
+
+	@Test
+	void facesAwayFromTotem() {
+		assertEquals(180f, Route.yawFacingAway(0), 1e-4);
+		assertEquals(-90f, Route.yawFacingAway(1), 1e-4);
+		assertEquals(0f, Route.yawFacingAway(2), 1e-4);
+		assertEquals(90f, Route.yawFacingAway(3), 1e-4);
+	}
+}
