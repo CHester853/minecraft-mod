@@ -44,6 +44,7 @@ public final class Warper {
 	private static final List<BlockPos> SPOT_OFFSETS = BlockPos.betweenClosedStream(-SPOT_RANGE, -1, -SPOT_RANGE, SPOT_RANGE, 1, SPOT_RANGE)
 			.map(BlockPos::immutable).sorted(Comparator.comparingDouble(o -> o.distSqr(BlockPos.ZERO))).toList();
 	/** Chunks checked before reading blocks in the menu: the spot square plus room for a wide ride. */
+	// shortcut: covers vanilla entities up to 4 blocks wide (happy ghast), grow it if a wider rideable or leashable appears.
 	private static final int AREA_RADIUS = 5;
 
 	static final Comparator<Row> ORDER = Comparator.comparingInt(Row::distance).thenComparing(Row::name);
@@ -80,15 +81,18 @@ public final class Warper {
 		Entity root = player.getRootVehicle();
 		Entity ride = root == player ? null : root;
 		Route.RideKind kind = ride == null ? Route.RideKind.NONE : ride instanceof LivingEntity ? Route.RideKind.ANIMAL : Route.RideKind.VEHICLE;
-		boolean otherPlayerAboard = false;
-		if (ride != null) {
-			for (Entity e : ride.getIndirectPassengers()) {
-				if (e instanceof Player && e != player) otherPlayerAboard = true;
-			}
-		}
 		// Vanilla's 32-block box around the player. Anything in the ride's stack (the ride itself included) travels with the ride.
 		List<Entity> leashed = Leashable.leashableLeashedTo(player).stream().map(Entity.class::cast)
 				.filter(e -> e.getRootVehicle() != root).toList();
+		// A leashed horse or boat moves its riders too, so another player on one refuses the warp like one on the ride.
+		boolean otherPlayerAboard = false;
+		List<Entity> stacks = new ArrayList<>(leashed);
+		if (ride != null) stacks.add(ride);
+		for (Entity stack : stacks) {
+			for (Entity e : stack.getIndirectPassengers()) {
+				if (e instanceof Player && e != player) otherPlayerAboard = true;
+			}
+		}
 		return new Party(ride, leashed, kind, otherPlayerAboard);
 	}
 
@@ -144,7 +148,7 @@ public final class Warper {
 		Landing[] found = new Landing[4];
 		for (int i = 0; i < 4; i++) {
 			Vec3 centre = Vec3.atBottomCenterOf(lower).add(SIDES[i].getStepX() * out, 0, SIDES[i].getStepZ() * out);
-			found[i] = fit(level, mover, size, centre, null);
+			found[i] = fit(level, mover, size, stackHeight(mover, size), centre, null);
 			safe[i] = found[i] != null;
 		}
 		int i = Route.firstSafeSide(safe);
@@ -162,7 +166,7 @@ public final class Warper {
 			EntityDimensions size = animal.getDimensions(Pose.STANDING);
 			Landing spot = null;
 			for (BlockPos offset : SPOT_OFFSETS) {
-				spot = fit(level, animal, size, Vec3.atBottomCenterOf(lower.offset(offset)), used);
+				spot = fit(level, animal, size, stackHeight(animal, size), Vec3.atBottomCenterOf(lower.offset(offset)), used);
 				if (spot != null) break;
 			}
 			if (spot == null) return null;
@@ -172,17 +176,25 @@ public final class Warper {
 		return spots;
 	}
 
+	/** Height from the entity's feet to the top of everything riding it, so a rider's head gets room too. */
+	private static double stackHeight(Entity entity, EntityDimensions size) {
+		double height = size.height();
+		for (Entity e : entity.getIndirectPassengers()) height = Math.max(height, e.getBoundingBox().maxY - entity.getY());
+		return height;
+	}
+
 	/**
 	 * The mover standing on the floor block under {@code centre}: solid floor, box clear of blocks, fluid and fire, and not
 	 * overlapping {@code used}. Null when it doesn't fit. The side in the result is unused.
 	 */
-	private static @Nullable Landing fit(ServerLevel level, Entity mover, EntityDimensions size, Vec3 centre, @Nullable List<AABB> used) {
+	private static @Nullable Landing fit(ServerLevel level, Entity mover, EntityDimensions size, double height, Vec3 centre,
+			@Nullable List<AABB> used) {
 		BlockPos floor = BlockPos.containing(centre).below();
 		if (level.isOutsideBuildHeight(floor)) return null;
 		VoxelShape floorShape = level.getBlockState(floor).getCollisionShape(level, floor);
 		if (floorShape.isEmpty()) return null;
 		Vec3 feet = new Vec3(centre.x, floor.getY() + floorShape.max(Direction.Axis.Y), centre.z);
-		AABB box = size.makeBoundingBox(feet);
+		AABB box = size.makeBoundingBox(feet).setMaxY(feet.y + height);
 		AABB inner = box.deflate(1.0E-7); // touching the floor or the totem's face is fine
 		if (level.isOutsideBuildHeight(BlockPos.containing(feet.x, box.maxY, feet.z))) return null;
 		if (used != null && used.stream().anyMatch(inner::intersects)) return null;

@@ -61,8 +61,8 @@ For example, 5,000 blocks on a horse with 2 sheep on leads costs 5 + 2 + 2 = 9 d
 - **Your ride:** if you're riding when you click, the ride warps with you and you arrive still riding it. The ride is the bottom of the stack you're in, and everything stacked on it comes along. A boat's other passenger, such as a villager, travels free.
 - **Your leashed animals:** every animal on a lead held by you warps too, and arrives still on the lead. Animals leashed to a fence, or just following you, stay.
 - **A ride you're also leading** counts once, as the ride.
-- **Room:** the ride lands on the first side of the totem where its whole body fits. Each leashed animal needs its own clear spot within 3 blocks of the totem, from 1 block below to 1 block above its base. If anyone has no room, the warp doesn't happen.
-- **Other players:** if another player is riding in your stack, the warp is refused. Riding together is future work.
+- **Room:** the ride lands on the first side of the totem where it and everyone on it fit. Each leashed animal needs its own clear spot within 3 blocks of the totem, from 1 block below to 1 block above its base. If anyone has no room, the warp doesn't happen.
+- **Other players:** if another player is riding in your stack, or on an animal or boat you're leading, the warp is refused. Riding together is future work.
 
 ## What fails and when
 
@@ -72,7 +72,7 @@ In the menu, a row you can't use is greyed and labelled `Too hungry` or `Blocked
 |--------------|--------|-------------|
 | Not enough food for the cost | Row greyed: `Too hungry` | No |
 | All four sides of that totem are unsafe (no floor, or no room to stand), or there's no room for your ride or a leashed animal | Row greyed: `Blocked` | No |
-| Another player is riding in your stack | `Another player is aboard` | No |
+| Another player is riding in your stack, or on something you're leading | `Another player is aboard` | No |
 | The totem was broken or replaced | `That totem is gone` | No |
 | You click a far-away totem whose area isn't loaded, and it turns out to be blocked | `That totem is blocked` | No |
 | You walked more than 6 blocks from the totem before clicking | `Too far from the totem` | No |
